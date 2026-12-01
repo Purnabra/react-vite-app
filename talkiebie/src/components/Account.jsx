@@ -73,6 +73,8 @@ const Account = ({ isChatOpen, setCurrentPanel }) => {
 
 
 
+
+
                     {/* <button style={{ padding: "10px 15px 10px 15px", color: "white", background: "#306ab3", borderRadius: "10px ", fontSize: "15px" }} onClick={handlesave}>Save</button>*/}
 
                 </div>

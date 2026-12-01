@@ -13,7 +13,7 @@ const Logout = () => {
 
 
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/logout', {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/logout`, {
 
             credentials: "include",
 

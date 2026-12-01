@@ -43,6 +43,7 @@ const Settings = () => {
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
                 />
+                <div style={{ height: "64px", width: "100%" }}></div>
                 <div className="app-body">
                     <Sidebar
                         open={sidebarOpen}
@@ -56,14 +57,14 @@ const Settings = () => {
                         setIsOpen={setIsChatOpen}
 
                     />
-                    <main className="chat-layout">
-                        <div className="feed-column chat-list-pane" >
+                    <main className="chat-layout-setting">
+                        {<div className="feed-column chat-list-pane" >
                             <SettingsContainer isChatOpen={isChatOpen} setCurrentPanel={setCurrentPanel} />
-                        </div>
+                        </div>}
 
-                        <div className="creators-column-chat-layout chat-room-pane" style={{ borderRight: "1px solid #282828", height: "100%" }} >
+                        {<div className="creators-column-chat-layout chat-room-pane" style={{ borderRight: "1px solid #282828", height: "100%" }} >
                             {<SettingRightPanel currentPanel={currentPanel} setCurrentPanel={setCurrentPanel} isChatOpen={isChatOpen} />}
-                        </div>
+                        </div>}
                         {/*<div style={{ width: "40px", background: "#0f0f0f" }}></div> */}
                     </main>
                 </div>

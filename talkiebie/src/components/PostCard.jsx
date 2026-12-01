@@ -21,8 +21,13 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
     };
     useEffect(() => {
 
-        imageall.current = JSON.parse(creator.imagestore);
-        console.log(imageall.current);
+        // console.log(creator);
+
+        //console.log(typeof creator.imagestore );
+        //console.log(creator.imagestore)
+
+        imageall.current = Array.isArray(creator.imagestore) ? creator.imagestore : JSON.parse(creator.imagestore);
+        //  console.log(imageall.current);
         setLoading(false);
 
     }, [])
@@ -67,22 +72,29 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
                 <header className="post-header">
                     <div className="post-avatar-wrap">
                         <div className="post-avatar-ring">
-                            <img src={`https://carried-overturn-joystick.ngrok-free.dev${creator.avatar}`} alt={creator.name} className="post-avatar" />
+
+
+                            {(creator.avatar) ? (<img src={`${import.meta.env.VITE_PROD_API_URL}${creator.avatar}`} alt={creator.name} className="post-avatar" />) : (<div >
+
+                                {creator.username[0].toUpperCase() + creator.username[1]}
+
+                            </div>)}
+
                         </div>
                         <div>
                             <div className="post-name-row">
-                                <span className="post-name">{creator.name}</span>
+                                <span className="post-name" style={{ color: "#c7d4ef", fontWeight: "bold" }}>{creator.name}</span>
                                 {creator.verified && (
                                     <svg width="14" height="14" fill="#60a5fa" viewBox="0 0 24 24">
                                         <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                                     </svg>
                                 )}
                             </div>
-                            <span className="post-time">@{creator.username} · {post.timeAgo}</span>
+                            <span className="post-time" style={{ color: "rgb(88, 110, 156)" }}>@{creator.username} · {post.timeAgo}</span>
                         </div>
                     </div>
 
-                    {!isSubscribed ? (
+                    {/*!isSubscribed ? (
                         <button className="post-sub-btn" onClick={onSubscribe}>
                             Subscribe
                         </button>
@@ -94,7 +106,7 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
                                 <circle cx="19" cy="12" r="2" />
                             </svg>
                         </button>
-                    )}
+                    )*/}
                 </header>
 
                 {/* Content */}
@@ -111,26 +123,26 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
                     </div>
 
 
-                    <div style={{ display: "flex", transform: `translateX(${sliderTranslate * 100}%)`, transition: "transform 0.5s linear", }}>
+                    <div style={{ display: "flex", transform: `translateX(${sliderTranslate * 100}%)`, transition: "transform 0.5s linear", height: "100%", width: "100%" }}>
                         {imageall.current.map((item, index) => (
                             item.mimetype.startsWith("image/") ? (
                                 <div style={{ flex: "0 0 100%", position: "relative", /*maxHeight: "400px", height: "400px"*/ }} key={index}>
 
-                                    <div style={{ width: "100%", height: "100%", position: "absolute" }}>
+                                    {<div style={{ width: "100%", height: "100%", position: "absolute" }}>
 
-                                        <img src={`https://carried-overturn-joystick.ngrok-free.dev/uploads/${item['filename']}.${item['originalname'].split('.')[1]}`} style={{ width: "100%", height: "100%", filter: "blur(50px) opacity(90%)" }} />
+                                        <img src={`${import.meta.env.VITE_PROD_API_URL}/uploads/${item['filename']}`} style={{ width: "100%", height: "100%", filter: "blur(50px) opacity(90%)" }} />
 
 
-                                    </div>
+                                    </div>}
                                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", width: "100%" }}>
 
 
-                                        <img
-                                            src={`https://carried-overturn-joystick.ngrok-free.dev/uploads/${item['filename']}.${item['originalname'].split('.')[1]}`}
+                                        {<img
+                                            src={`${import.meta.env.VITE_PROD_API_URL}/uploads/${item['filename']}`}
                                             alt="Post preview"
                                             className={`post-image ${!isSubscribed ? 'locked1' : ''}`}
 
-                                        />
+                                        />}
 
                                     </div>
                                 </div>
@@ -138,7 +150,7 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
                                 <div style={{ flex: "0 0 100%" }} key={index}>
                                     <video
                                         key={index}
-                                        src={`https://carried-overturn-joystick.ngrok-free.dev/uploads/${item['filename']}.${item['originalname'].split('.')[1]}`}
+                                        src={`${import.meta.env.VITE_PROD_API_URL}/uploads/${item['filename']}.${item['originalname'].split('.')[1]}`}
                                         controls
                                     />
                                 </div>

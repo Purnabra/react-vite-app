@@ -17,7 +17,7 @@ const EmailVerification = () => {
         }
 
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: verificationCode.trim() }), credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: verificationCode.trim() }), credentials: "include" })
             .then(res => res.json())
             .then(data => {
 
@@ -48,7 +48,7 @@ const EmailVerification = () => {
 
 
     const sendVerification = () => {
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/sendcode', { method: 'POST', credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/sendcode`, { method: 'POST', credentials: "include" })
             .then(res => res.json())
             .then(data => {
                 //console.log(data);
@@ -74,7 +74,7 @@ const EmailVerification = () => {
 
 
     useEffect(() => {
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/checkverify', { method: 'POST', credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/checkverify`, { method: 'POST', credentials: "include" })
             .then(res => res.json())
             .then(data => {
                 console.log(data);

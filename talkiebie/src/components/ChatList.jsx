@@ -16,8 +16,8 @@ const ChatList = ({ selectedUserId, isChatOpen, users }) => {
         { key: 'Unread', label: 'Unread', count: 134 },
     ];
     // console.log('hello chat');
-    // console.log(users);
 
+    // console.log(users);
 
     useEffect(() => {
 
@@ -60,6 +60,7 @@ const ChatList = ({ selectedUserId, isChatOpen, users }) => {
 
 
                 {filters.map((f) => (
+
                     <button
                         key={f.key}
                         className={`chat-filter-pill ${activeFilter === f.key ? 'active' : ''
@@ -84,54 +85,63 @@ const ChatList = ({ selectedUserId, isChatOpen, users }) => {
             {/* Conversation list */}
             <div className="chat-list-items">
                 {users.map((user) => (
-                    <button
-                        key={user.id}
-                        className={`chat-list-row ${selectedUserId === user.id ? 'active' : ''
-                            }`}
-                        onClick={() => {
-                            //  console.log(isChatOpen);
-                            if (isChatOpen) {
-                                navigate(`/chat/${btoa(user.id)}`, { replace: true });
-                            }
-                            else {
-                                navigate(`/chat/${btoa(user.id)}`, { replace: true });
-                                // onSelectUser(user);
-                            }
-                        }}
-                    >
-                        <div className="chat-list-row-avatar-wrap">
-                            <img
-                                src={(user.image) ? "https://carried-overturn-joystick.ngrok-free.dev" + user.image : '/img/avatar.jpg'}
-                                alt={user.username}
-                                className="chat-list-row-avatar"
-                            />
-                            {user.online && <span className="chat-list-row-online" />}
-                        </div>
 
-                        <div className="chat-list-row-body">
-                            <div className="chat-list-row-top">
-                                <span className="chat-list-row-name">
-                                    {user.name}
-                                    {user.verified && (
-                                        <span className="chat-list-row-verified">
-                                            {' '}✓
+                    <>
+
+                        <button
+                            key={user.id}
+                            className={`chat-list-row ${selectedUserId === user.id ? 'active' : ''
+                                }`}
+                            onClick={() => {
+                                //  console.log(isChatOpen);
+                                if (isChatOpen) {
+                                    navigate(`/chat/${btoa(user.id)}`, { replace: true });
+                                }
+                                else {
+                                    navigate(`/chat/${btoa(user.id)}`, { replace: true });
+                                    // onSelectUser(user);
+                                }
+                            }}
+                        >
+                            <div className="chat-list-row-avatar-wrap">
+                                {(user.image) ? (<img
+                                    src={`${import.meta.env.VITE_PROD_API_URL}` + user.image}
+                                    alt={user.username}
+                                    className="chat-list-row-avatar"
+                                />) : (
+                                    <div className="chat-list-row-avatar" style={{ background: "rgb(9, 44, 70)" }}> {user.username[0].toUpperCase() + user.username[1]}</div>
+
+                                )}
+
+                                {user.online && <span className="chat-list-row-online" />}
+                            </div>
+
+                            <div className="chat-list-row-body">
+                                <div className="chat-list-row-top">
+                                    <span className="chat-list-row-name">
+                                        {user.name}
+                                        {user.verified && (
+                                            <span className="chat-list-row-verified">
+                                                {' '}✓
+                                            </span>
+                                        )}
+                                        <span className="chat-list-row-username">
+                                            {' '}@{user.username}
                                         </span>
-                                    )}
-                                    <span className="chat-list-row-username">
-                                        {' '}@{user.username}
                                     </span>
-                                </span>
-                                <span className="chat-list-row-time">10:21 pm</span>
+                                    <span className="chat-list-row-time">10:21 pm</span>
+                                </div>
+                                <div className="chat-list-row-bottom">
+                                    <span className="chat-list-row-preview">
+                                        <span className="chat-list-row-media-icon">▣</span>{' '}
+                                        {user.bio}
+                                    </span>
+                                    <span className="chat-list-row-unread" />
+                                </div>
                             </div>
-                            <div className="chat-list-row-bottom">
-                                <span className="chat-list-row-preview">
-                                    <span className="chat-list-row-media-icon">▣</span>{' '}
-                                    {user.bio}
-                                </span>
-                                <span className="chat-list-row-unread" />
-                            </div>
-                        </div>
-                    </button>
+                        </button>
+                    </>
+
                 ))}
             </div>
         </div>

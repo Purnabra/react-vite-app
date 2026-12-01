@@ -76,9 +76,9 @@ const Chat = () => {
 
 
         if (window.isSecureContext) {
-            webSocket = new WebSocket('wss://carried-overturn-joystick.ngrok-free.dev');
+            webSocket = new WebSocket(`wss://${import.meta.env.VITE_FRONTEND_URL}`);
         } else {
-            webSocket = new WebSocket('ws://carried-overturn-joystick.ngrok-free.dev');
+            webSocket = new WebSocket(`ws://${import.meta.env.VITE_FRONTEND_URL}`);
         }
 
 
@@ -225,7 +225,7 @@ const Chat = () => {
         setIsChatLoading(false);
         connectwebsocket();
         // console.log('hello chat');
-        fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/chat`, {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/chat`, {
             method: "GET",
             credentials: "include"
         }).then((resp1) => resp1.json()).then((data) => {
@@ -295,7 +295,7 @@ const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId,
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
             />
-
+            <div style={{ height: "64px", width: "100%" }}></div>
             <div className="app-body">
                 <Sidebar
                     open={sidebarOpen}
@@ -310,22 +310,16 @@ const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId,
                     setIsOpen={setIsChatOpen}
                 />
 
-
                 <main className="chat-layout">
                     <div className="feed-column chat-list-pane" >
                         <ChatList
                             selectedUserId={selectedUser?.id}
-
-
                             isChatOpen={isChatOpen}
                             users={users}
                         />
                     </div>
 
                     <div className="creators-column-chat-layout chat-room-pane" style={{ borderRight: "1px solid #282828", background: "#0f0f0f", height: "100%" }} >
-
-
-
                         {<Content loginId={loginId} chatId={chatId} />}
                     </div>
                     {/* <div style={{ width: "40px", background: "#0f0f0f" }}></div>*/}

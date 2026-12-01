@@ -31,7 +31,7 @@ const LastSeen = () => {
         console.log(visibility);
         const last_seen_input = (visibility == 'everyone') ? 'A' : 'I';
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/save-last-seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ last_seen_input: last_seen_input }), credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/save-last-seen`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ last_seen_input: last_seen_input }), credentials: "include" })
             .then(res => res.json())
             .then(data => {
 
@@ -74,7 +74,7 @@ const LastSeen = () => {
     useEffect(() => {
 
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/last-seen', { method: 'GET', credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/last-seen`, { method: 'GET', credentials: "include" })
             .then(res => res.json())
             .then(data => {
 

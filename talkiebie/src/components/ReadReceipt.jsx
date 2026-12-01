@@ -35,13 +35,13 @@ const ReadReceipt = () => {
 
         setDisplay(true);
 
-        console.log(radioRef.current);
+        //console.log(radioRef.current);
 
         //  console.log(visibility);
 
         const read_input = (readReceipts == 'enabled') ? 'A' : 'I';
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/save-read-receipt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ read_input: read_input }), credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/save-read-receipt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ read_input: read_input }), credentials: "include" })
             .then(res => res.json())
             .then(data => {
                 setDisplay(false);
@@ -72,7 +72,7 @@ const ReadReceipt = () => {
     useEffect(() => {
 
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/read-receipt', { method: 'GET', credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/read-receipt`, { method: 'GET', credentials: "include" })
             .then(res => res.json())
             .then(data => {
 

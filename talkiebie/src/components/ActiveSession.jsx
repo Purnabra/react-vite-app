@@ -16,7 +16,7 @@ const ActiveSession = () => {
 
 
 
-        fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/logout/${id}`, {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/logout/${id}`, {
             method: "GET",
             credentials: "include"
         })
@@ -110,7 +110,7 @@ const ActiveSession = () => {
 
 
 
-        fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/all-session`, {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/all-session`, {
             method: "GET",
             credentials: "include"
         })
@@ -126,11 +126,14 @@ const ActiveSession = () => {
 
 
                 //console.log(data.data);
+				
+				//console.log(data.data);
 
 
                 const allDevices = data.data.map((item) => {
-
-                    const deviceInfo = JSON.parse(item.deviceinfo);
+//console.log(item.deviceinfo)
+                    const deviceInfo =(typeof (item.deviceinfo)==='object') ? item.deviceinfo : JSON.parse(item.deviceinfo);
+					//console.log(deviceInfo);
                     const deviceName = deviceInfo?.os['name'] + " " + deviceInfo?.os['version'] + " - " + deviceInfo?.browser['name'];
 
 

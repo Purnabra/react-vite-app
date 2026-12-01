@@ -25,6 +25,7 @@ import AllConnection from './context/AllConnection';
 
 
 import NewPost from './components/CreatePost';
+import UploadLimitAlert from "./components/UploadLimitAlert";
 
 import CreatePostUi from './components/CreatePostUi';
 import Test from './components/Test';
@@ -55,7 +56,7 @@ export default function App() {
   const manualclose = useRef(false);
   const [html, setHtml] = useState([]);
   const [socketReady, setSocketReady] = useState(false);
-
+  const [showLimitAlert, setShowLimitAlert] = useState(false);
 
   const [display, setDisplay] = useState(false);
   const el = useRef(null);
@@ -79,7 +80,10 @@ export default function App() {
     setAlertMessage,
     setAlertColor,
     display,
-    setDisplay
+    setDisplay,
+    showLimitAlert,
+    setShowLimitAlert
+
   }
   useEffect(() => {
     document.querySelectorAll('img').forEach(img => {
@@ -93,7 +97,15 @@ export default function App() {
 
 
       <div style={{ position: "relative", width: "100%", background: "rgb(15, 15, 15)", minHeight: "100%" }}>
-        {alertPopup && <SuccessFailure message={alertMessage} color={alertColor} />}
+        {/*alertPopup && <SuccessFailure message={alertMessage} color={alertColor} />*/}
+        {/* UPLOAD LIMIT ALERT COMPONENT */}
+        {alertPopup && (<UploadLimitAlert
+          show={alertPopup}
+          message={alertMessage}
+          color={alertColor}
+          tag={`common`}
+          onClose={() => setShowLimitAlert(false)}
+        />)}
         <AppContext value={context}>
           <AllConnection.Provider value={{ connmap, socket, manualclose, html, setHtml, socketReady, setSocketReady, el, scrollEl }}>
             <Routes>

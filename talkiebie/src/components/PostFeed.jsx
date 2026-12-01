@@ -22,7 +22,9 @@ export default function PostFeed({ creators, subscribedIds, onSubscribe }) {
      }*/
 
     React.useEffect(() => {
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/allposts', { credentials: 'include' }).then(res => res.json()).then(data => {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/allposts`, { credentials: 'include' }).then(res => res.json()).then(data => {
+			
+		//	console.log(data);
             // console.log(data);
             // console.log(JSON.parse(da
             // ta.imagestore));

@@ -60,7 +60,7 @@ const ChangePassword = () => {
 
         setDisplay(true);
         const formData = new FormData(currentform.current);
-        fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/change-password`, {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/change-password`, {
             method: "POST",
             credentials: "include",
             /* headers: { 'Content-Type': 'application/json' },*/

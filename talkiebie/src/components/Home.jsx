@@ -22,15 +22,15 @@ const Home = () => {
 
     return (
         <>
-            <div className="app">
-                <Navbar
+            <div className="app" >
+                {<Navbar
                     onMenuClick={() => setSidebarOpen(!sidebarOpen)}
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
-                />
-
+                />}
+                <div style={{ height: "64px", width: "100%" }}></div>
                 <div className="app-body">
-                    <Sidebar
+                    {<Sidebar
                         open={sidebarOpen}
 
                         onClose={() => setSidebarOpen(false)}
@@ -44,27 +44,29 @@ const Home = () => {
                         sidebarOpen={sidebarOpen}
 
                         setIsOpen={setIsChatOpen}
-                    />
+                    />}
 
                     <main className="app-main" >
+
                         {/* MIDDLE: Posts Feed */}
-                        < div className="feed-column" ref={feedRef} >
+
+                        {< div className="feed-column" ref={feedRef} >
 
 
-                            <div className="stickyTop" style={{ width: stickyHeaderWidth, background: " #0f0f0f", borderBottom: "1px solid #282828", fontSize: "18px", fontWeight: "600", color: "#c7d4ef" }}>HOME</div>
+                            {<div className="stickyTop" style={{ width: "100%", background: " #0f0f0f", borderBottom: "1px solid #282828", fontSize: "18px", fontWeight: "600", color: "#c7d4ef", height: "60px", minHeight: "60px" }}>HOME</div>}
 
-                            <PostFeed
+                            {<PostFeed
 
                                 creators={creators}
                                 subscribedIds={subscribedIds}
                                 onSubscribe={toggleSubscribe}
 
-                            />
-                        </div>
+                            />}
+                        </div>}
 
 
                         {/* RIGHT: Creators Panel */}
-                        {<aside className="creators-column" style={{ borderRight: "1px solid #282828", background: "#0f0f0f", height: "100%", width: "422px" }}>
+                        {<aside className="creators-column" style={{ borderRight: "1px solid #282828", background: "#0f0f0f", height: "100%", width: "100%", maxWidth: "500px" }}>
                             <CreatorsPanel
                                 creators={creators}
 

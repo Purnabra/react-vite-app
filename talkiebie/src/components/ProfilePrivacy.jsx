@@ -151,7 +151,7 @@ const ProfilePrivacy = () => {
         const about_input = (aboutPrivacy == 'everyone') ? 'Everyone' : 'None';
         //console.log(profile_input);
         // console.log(about_input);
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/save-profile-privacy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile_input, about_input }), credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/save-profile-privacy`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile_input, about_input }), credentials: "include" })
             .then(res => res.json())
             .then(data => {
 
@@ -180,7 +180,7 @@ const ProfilePrivacy = () => {
     useEffect(() => {
 
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/profile-privacy', { method: 'GET', credentials: "include" })
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/profile-privacy`, { method: 'GET', credentials: "include" })
             .then(res => res.json())
             .then(data => {
 

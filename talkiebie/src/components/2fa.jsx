@@ -71,7 +71,7 @@ const TwoFactorAuthentication = () => {
         if (!enabled) {
             console.log('enable');
 
-            fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/generate2fa`, {
+            fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/generate2fa`, {
                 method: "GET",
                 credentials: "include"
             })
@@ -93,7 +93,7 @@ const TwoFactorAuthentication = () => {
         e.preventDefault();
         //#154915
         // console.log(code);
-        fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/verify2fa`, {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/verify2fa`, {
             method: "POST",
             credentials: "include",
             headers: { 'Content-Type': 'application/json' },
@@ -127,7 +127,7 @@ const TwoFactorAuthentication = () => {
     useEffect(() => {
         /* setAlertPopup(true);
          setAlertMessage('hello world');*/
-        fetch(`https://carried-overturn-joystick.ngrok-free.dev/api/user/checkverify`, {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/checkverify`, {
             method: "GET",
             credentials: "include"
         })

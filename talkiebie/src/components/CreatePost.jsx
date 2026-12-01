@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect, useContext } from "react";
 import {
     FaArrowLeft,
@@ -17,12 +16,12 @@ import AppContext from '../context/AppContext';
 import Loader from './Loader';
 import { useRevalidator } from "react-router-dom";
 export default function NewPost() {
-    const { setAlertPopup, setAlertMessage, setAlertColor, display, setDisplay } = useContext(AppContext);
+    const { setAlertPopup, setAlertMessage, setAlertColor, display, setDisplay, showLimitAlert, setShowLimitAlert } = useContext(AppContext);
     const [caption, setCaption] = useState("");
     const [audience, setAudience] = useState("Public");
     const [media, setMedia] = useState([]);
     const [posts, setPosts] = useState([]);
-    const [showLimitAlert, setShowLimitAlert] = useState(false);
+
     const [length, setLength] = useState(0);
     const fileRef = useRef(null);
     const imageUploadLimit = useRef(20);
@@ -32,7 +31,7 @@ export default function NewPost() {
     const sliderRef = useRef(null);
     // Clean up uploaded media URLs
     useEffect(() => {
-
+        //  setDisplay(true);
         return () => {
             media.forEach(item => URL.revokeObjectURL(item.url));
         };
@@ -105,7 +104,7 @@ export default function NewPost() {
         // console.log(formdata);
         // const formdata = new FormData();
 
-        fetch('https://carried-overturn-joystick.ngrok-free.dev/api/user/createpost', { method: 'POST', body: formdata, credentials: 'include' }).then(res => res.json()).then(data => {
+        fetch(`${import.meta.env.VITE_PROD_API_URL}/api/user/createpost`, { method: 'POST', body: formdata, credentials: 'include' }).then(res => res.json()).then(data => {
 
             setDisplay(false);
             if (data.status) {
@@ -170,9 +169,11 @@ export default function NewPost() {
     return (
 
         <>
-            {display && (<Loader />)}
+
 
             <div className="newpost-page">
+
+                {display && (<Loader />)}
 
                 {/* HEADER */}
                 {/*<header className="np-header">
@@ -488,11 +489,16 @@ export default function NewPost() {
 
                     </div>
                 </main>
-
+/**/
 
                 {/* UPLOAD LIMIT ALERT COMPONENT */}
                 <UploadLimitAlert
                     show={showLimitAlert}
+                    message={`You can upload a maximum of 20 photos or videos
+                    per post. Please remove some files before
+                    uploading more.`}
+                    color={`#ee1717`}
+                    tag={`specific`}
                     onClose={() => setShowLimitAlert(false)}
                 />
 
