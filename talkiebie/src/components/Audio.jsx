@@ -24,7 +24,32 @@ const Audio = (props) => {
     const loginId = parseInt(logged_user["sub"]);
 
     const [pause, setPause] = React.useState(true);
-
+    const handleVisibility = (e) => {
+        //console.log(document.visibilityState);
+   
+        if (document.visibilityState === 'hidden') {
+          closeRecording();
+		  if( socket.current){
+		   //socket.current.send(JSON.stringify({ type: "audio-terminate", message: "you terminated the audio" }))
+		  }
+        }
+    }
+	
+	
+	const closeRecording=()=>{
+		
+		
+		           if (el.current) { el.current.stop(); }
+			  if (streamRef.current) {
+                        streamRef.current.getTracks().forEach(track => track.stop());
+                        streamRef.current = null;
+                    }
+					//console.log(socket.current);
+					
+					   
+            props.setFooter("flex"); props.setAudio(false)
+		
+	}
 
     React.useEffect(() => {
 
@@ -40,8 +65,13 @@ const Audio = (props) => {
 
                 //  console.log(stream);
                 streamRef.current = stream; // 👈 ADDED
+				
+				
+				const options = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+    ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
+    : { audioBitsPerSecond: 24000 }; 
 
-                el.current = new MediaRecorder(stream, { mimeType: "audio/webm; codecs=opus" });
+                el.current = new MediaRecorder(stream,options);
 
 
                 // console.log(el.current);
@@ -128,7 +158,7 @@ const Audio = (props) => {
                         socket.current.send(JSON.stringify({ type: "audio-terminate", message: "you terminated the audio" }))
 
                     }
-
+el.current.blur();
 
                     console.log('recorder stopped');
                 };
@@ -192,11 +222,16 @@ const Audio = (props) => {
 
                 startRecording();
             });
+			
+			
+			
+			
+			 window.addEventListener("visibilitychange", handleVisibility);
         return () => {
 
-
-            if (el.current) { el.current.stop(); }
-            props.setFooter("flex"); props.setAudio(false)
+closeRecording();			
+					      window.removeEventListener("visibilitychange", handleVisibility);
+           
 
         }
     }, [])

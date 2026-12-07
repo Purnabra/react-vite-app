@@ -7,56 +7,77 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
     const suggestions = creators.filter((c) => !subscribedIds.includes(c.id));
     const overlayRef = useRef(null);
     const startX = useRef(0);
-    const carouselLeft = useRef(0);
+
     const noCarousel = useRef(0);
-    const [currentSlide, setCurrentSlide] = useState(0);
+
+    const finalSlide = useRef(0);
     const carousel = useRef(false);
 
-    const [totalwidth, setTotalWidth] = useState(null);
+    const totalwidth = useRef(null);
+
 
     const left = useRef(0);
     const resultantRef = useRef(0);
+
+
+
     const rightScroll = (l, width) => {
-
-        resultantRef.current = left.current + l;
-
-        // console.log(totalwidth);
-        //console.log(resultantRef.current)
-        if ((resultantRef.current >= (noCarousel.current - 1) * width)) {
-
-            resultantRef.current = (noCarousel.current - 1) * width;
-
-        }
-        console.log(noCarousel.current);
-        console.log(totalwidth)
-
-        const bx = totalwidth * (noCarousel.current - 1);
-
-        overlayRef.current.style.transform = `translateX(-${bx - resultantRef.current}px)`;
-    }
+        //console.log('rightscroll');
 
 
-    const leftScroll = (l) => {
-        //  console.log('hello world');
-        // console.log(resultantRef.current);
 
         resultantRef.current = left.current - l;
-        // console.log(resultantRef.current)
-
         if (resultantRef.current <= 0) {
-
             resultantRef.current = 0;
-
         }
-        //  console.log(noCarousel.current);
-        //  console.log(totalwidth)
+        overlayRef.current.style.transform = `translateX(-${resultantRef.current}px)`;
 
-        const bx = totalwidth * (noCarousel.current - 1);
-        // console.log('left' + resultantRef.current);
-        overlayRef.current.style.transform = `translateX(-${bx - resultantRef.current}px)`;
-        // console.log(left.current - l);
+
+
+
+        const prev = totalwidth.current;
+
+
+        const prevSlide = (finalSlide.current - 1 < 0) ? 0 : finalSlide.current - 1;
+        const difference = Math.abs(Math.ceil(resultantRef.current) - (finalSlide.current * prev));
+        const percent = Math.floor(difference / prev * 100);
+
+        const slide = prevSlide;
+        // finalSlide.current = slide;
+
+        resultantRef.current = (percent >= 20) ? slide * prev : finalSlide.current * prev;
+
+
+
+
 
     }
+
+    const leftScroll = (l, width) => {
+       // console.log('leftscroll');
+
+
+
+        resultantRef.current = left.current + l;
+        if ((resultantRef.current >= (noCarousel.current - 1) * width)) {
+            resultantRef.current = (noCarousel.current - 1) * width;
+        }
+        overlayRef.current.style.transform = `translateX(-${resultantRef.current}px)`;
+
+
+        const prev = totalwidth.current;
+
+        const upComingSlide = (finalSlide.current + 1 <= noCarousel.current - 1) ? finalSlide.current + 1 : noCarousel.current - 1;
+        //console.log(upComingSlide);
+
+        const difference = Math.abs(Math.ceil(resultantRef.current) - (finalSlide.current * prev));
+        const percent = Math.floor(difference / prev * 100);
+
+
+
+        resultantRef.current = (percent >= 15) ? upComingSlide * prev : finalSlide.current * prev;
+    }
+
     const handledown = (e, tag) => {
         e.preventDefault();
         let leftX;
@@ -69,10 +90,14 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
         else {
             leftX = e.clientX - info.left;
         }
+        // console.log(leftX);
 
         startX.current = leftX;
-        carousel.current = true
 
+
+
+        carousel.current = true
+        // console.log(startX.current);
 
     }
     const handlemove = (e, tag) => {
@@ -85,7 +110,7 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
         //  console.log(carousel.current);
         let leftX;
         let info = overlayRef.current.getBoundingClientRect();
-
+        //console.log(info)
         let width = info.width;
 
         if (tag == 'mobile') {
@@ -94,7 +119,9 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
         else {
             leftX = e.clientX - info.left;
         }
+        //  console.log(leftX);
 
+        // console.log(startX.current);
         let finalX = leftX;
 
         let resultant = finalX - startX.current;
@@ -106,26 +133,34 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
     }
     const handleup = (e) => {
         e.preventDefault();
+        finalSlide.current = resultantRef.current / totalwidth.current;
         left.current = resultantRef.current;
+        overlayRef.current.style.transform = `translateX(-${resultantRef.current}px)`;
         carousel.current = false;
-
     }
 
     useEffect(() => {
         noCarousel.current = document.getElementsByClassName('carousel-container-1-inner').length;
-
-
-        setTotalWidth(parseInt(overlayRef.current.parentElement.getAttribute('data-transform')));
+        totalwidth.current = parseInt(overlayRef.current.parentElement.getAttribute('data-transform'));
 
         document.addEventListener('mouseup', handleup);
         document.addEventListener('mouseleave', handleup);
+		
+		
+		return()=>{
+			
+			document.removeEventListener('mouseup', handleup);
+				document.removeEventListener('mouseleave', handleup);
+		}
     }, [])
     return (
         <div className="creators-panel" style={{ gap: 0 }}>
 
             <div className="carousel-container-1" data-transform="380px">
                 {/* Track — moves left/right */}
-                <div className="carousel-container-1-overlay" ref={overlayRef} onMouseDown={(e) => handledown(e, 'desktop')} onMouseMove={(e) => handlemove(e, 'desktop')} onTouchMove={(e) => handlemove(e, 'mobile')} style={{ transform: "translateX(-1140px)" }} >
+
+
+                <div className="carousel-container-1-overlay" ref={overlayRef} onMouseDown={(e) => handledown(e, 'desktop')} onMouseMove={(e) => handlemove(e, 'desktop')} onTouchMove={(e) => handlemove(e, 'mobile')} style={{ transform: "translateX(0px)" }} >
                     <div className="carousel-container-1-inner">
 
 

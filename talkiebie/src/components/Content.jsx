@@ -115,7 +115,7 @@ const Content = ({ loginId, chatId }) => {
             <ConvHeader setLeftOptionsDisplay={setLeftOptionsDisplay} />
             {<ConvMessage html={html} />}
             <ConvFooter html={html} setHtml={setHtml} footer={footer} setFooter={setFooter} setAudio={setAudio} loginId={loginId} chatId={chatId} />
-            {/*audio && <Audio setFooter={setFooter} setAudio={setAudio} setHtml={setHtml} loginId={loginId} chatId={chatId} />*/}
+            {audio && <Audio setFooter={setFooter} setAudio={setAudio} setHtml={setHtml} loginId={loginId} chatId={chatId} />}
         </div>
     )
 }

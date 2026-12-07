@@ -15,11 +15,13 @@
 
 .newpost-page {
     width: 100%;
-    min-height: 100vh;
+    max-height: 100vh;
     background: var(--bg-body);
     color: #222;
     font-family: Arial, sans-serif;
     position: relative;
+	overflow-y:auto;
+	Scrollbar-width:none;
 }
 
 /* Header */
@@ -599,3 +601,4 @@
         transform: scale(1);
     }
 }
+

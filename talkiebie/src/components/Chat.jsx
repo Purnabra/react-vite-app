@@ -255,7 +255,7 @@ const Chat = () => {
         <>
 
 
-            {!isChatLoading && (!isChatOpen) && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} />)}
+            {!isChatLoading && (!isChatOpen) && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} setUsers={setUsers} />)}
 
             {!isChatLoading && params.id !== undefined && isChatOpen && (
 
@@ -266,7 +266,7 @@ const Chat = () => {
 
             )}
 
-            {!isChatLoading && params.id === undefined && isChatOpen && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} />)}
+            {!isChatLoading && params.id === undefined && isChatOpen && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} setUsers={setUsers} />)}
 
 
 
@@ -276,7 +276,7 @@ const Chat = () => {
 
 
 
-const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId, chatId }) => {
+const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId, chatId,setUsers }) => {
 
     const {
         activeTab,
@@ -316,6 +316,7 @@ const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId,
                             selectedUserId={selectedUser?.id}
                             isChatOpen={isChatOpen}
                             users={users}
+							setUsers={setUsers}
                         />
                     </div>
 

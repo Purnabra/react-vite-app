@@ -4,7 +4,7 @@ import AppContext from "../context/AppContext";
 //import UrlContext from '../context/UrlContext';
 const ProtectedRoute = () => {
 
-    const { url, setUrl, setData } = React.useContext(AppContext);
+    const { url, setUrl, setData,setSidebarOpen } = React.useContext(AppContext);
     //  const hasFetched = React.useRef(false);
     // const location = useLocation();
     const [loading, setLoading] = React.useState(true);
@@ -32,19 +32,24 @@ const ProtectedRoute = () => {
 
                 setAuthenticated(data.status);
                 setLoading(false);
-
-
-
-
-
-
-
+				
             }).catch(err => {
+				
+				//console.log(err);
                 setAuthenticated(false);
                 setLoading(false);
                 //  setData([]);
             })
     }, [url])
+	
+	
+	React.useEffect(() => {
+    setSidebarOpen(false);
+	//setLoading(false);
+	//console.log(location.pathname)
+}, [location.pathname]);
+
+
 
     //  console.log(url);
     if (loading) {

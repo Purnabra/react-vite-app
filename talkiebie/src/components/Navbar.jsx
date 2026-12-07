@@ -1,10 +1,16 @@
 import '../assets/css/NavBar.css';
 
-import { useNavigate } from 'react-router-dom';
-
-
+import { useNavigate, NavLink } from 'react-router-dom';
+import Home from './Home';
+import Chat from './Chat';
+import Settings from './Settings';
 export default function Navbar({ onMenuClick, activeTab, setActiveTab }) {
-    const tabs = ['Home', 'Messages', 'Notifications', 'Settings'];
+    const tabs = [
+	{path:'/',uiname:'Home',element:<Home />},
+	{path:'/chat',uiname:'Messages',element:<Chat />} ,
+	{path:'/notification',uiname:'Notifications',element:<Home />}, 
+	{path:'/setting/profile',uiname:'Settings',element:<Settings />}
+	];
 
     const navigate = useNavigate();
 
@@ -42,13 +48,24 @@ export default function Navbar({ onMenuClick, activeTab, setActiveTab }) {
 
             <div className="navbar-tabs">
                 {tabs.map((tab) => (
-                    <button
-                        key={tab}
-                        onClick={() => setActiveTab(tab.toLowerCase())}
-                        className={`navbar-tab ${activeTab === tab.toLowerCase() ? 'active' : ''}`}
+				
+		<>
+		{/*<NavLink to={tab.path} element={tab.element}  className={({isActive})=>{
+			
+			
+			return `navbar-tab ${isActive ? 'active' : ''}`
+			
+		}} style={{textDecoration:"none"}} onClick={() => setActiveTab(tab.toLowerCase())} >{tab.uiname}</NavLink>*/}
+		
+		<button
+                        key={tab.uiname}
+                        onClick={() =>{setActiveTab(tab.uiname.toLowerCase()); navigate(`${tab.path}`, { replace: true }); } }
+                        className={`navbar-tab ${activeTab === tab.uiname.toLowerCase() ? 'active' : ''}`}
                     >
-                        {tab}
-                    </button>
+                        {tab.uiname}
+                    </button> 
+		</>
+		
                 ))}
             </div>
 

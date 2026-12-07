@@ -9,22 +9,25 @@ import { creators } from '../data/creators';
 
 const Home = () => {
     const [isChatOpen, setIsChatOpen] = useState(false);
-
+  // const [loading, setLoading] = useState(true);
     // const 
 
-    const { activeTab, setActiveTab, sidebarOpen, setSidebarOpen, subscribedIds, feedRef, toggleSubscribe, feedPosts, stickyHeaderWidth, setstickyHeaderWidth } = useContext(AppContext);
-
-
-
+    const { activeTab, setActiveTab, sidebarOpen, setSidebarOpen, subscribedIds, feedRef, toggleSubscribe, feedPosts, stickyHeaderWidth, setstickyHeaderWidth,checkManualRedirect,setCheckManualRedirect } = useContext(AppContext);
 
 
 
 
     return (
         <>
-            <div className="app" >
+		
+		
+		{( <div className="app" >
                 {<Navbar
-                    onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+                    onMenuClick={() =>{
+						setCheckManualRedirect(true);
+						setSidebarOpen(!sidebarOpen)
+						
+					} }
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
                 />}
@@ -79,8 +82,7 @@ const Home = () => {
                         {/*<div style={{ width: "40px", background: "#0f0f0f" }}></div>*/}
                     </main>
                 </div >
-            </div >
-
+            </div >)}
 
         </>
     )

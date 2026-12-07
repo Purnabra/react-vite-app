@@ -13,55 +13,315 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
     const [comments, setComments] = useState(post.comments || []);
     const imageall = useRef(null);
     const [loading, setLoading] = useState(true);
+
+    const [bgImage, setBgImage] = useState(null);
+    const [leftcolor, setLeftcolor] = useState("transparent");
+    const [rightcolor, setRightcolor] = useState("#fff");
+    const overlayRef = useRef(null);
+    const startX = useRef(0);
+
+    const noCarousel = useRef(0);
+
+    const finalSlide = useRef(0);
+    const carousel = useRef(false);
+
+    const totalwidth = useRef(null);
+    const sliderTranslate = useRef(null);
+
+    const sliderRef = useRef(null);
+
+    const left = useRef(0);
+    const resultantRef = useRef(0);
     const addComment = (e) => {
         e.preventDefault();
         if (!comment.trim()) return;
         setComments([...comments, { id: Date.now(), user: 'You', text: comment }]);
         setComment('');
     };
+
+
+    const transitionend = (e) => {
+
+        //  console.log(finalSlide.current);
+        // console.log(imageall.current.length - 1);
+        /* document.documentElement.style.overflowY = 'visible';
+  document.body.style.overflowY = 'visible';
+  document.getElementById('root').style.overflowY = 'visible';*/
+        (imageall.current.length - 1 == finalSlide.current) ? setRightcolor('transparent') : setRightcolor('#fff');
+        (finalSlide.current <= 0) ? setLeftcolor('transparent') : setLeftcolor('#fff');
+
+    }
+
+    const transitionstart = (e) => {
+
+        /*document.documentElement.style.overflowY = 'hidden';
+    document.body.style.overflowY = 'hidden';
+    document.getElementById('root').style.overflowY = 'hidden';*/
+
+
+    }
+
+
+    const rightScroll = (l, width) => {
+        //  console.log('rightscroll');
+
+
+
+        resultantRef.current = left.current - l;
+        if (resultantRef.current <= 0) {
+            resultantRef.current = 0;
+        }
+        overlayRef.current.style.transform = `translateX(-${resultantRef.current}px)`;
+
+
+
+
+        const prev = totalwidth.current;
+
+
+        const prevSlide = (finalSlide.current - 1 < 0) ? 0 : finalSlide.current - 1;
+        const difference = Math.abs(Math.ceil(resultantRef.current) - (finalSlide.current * prev));
+        const percent = Math.floor(difference / prev * 100);
+        const slide = prevSlide;
+        // finalSlide.current = slide;
+        resultantRef.current = (percent >= 20) ? slide * prev : finalSlide.current * prev;
+
+    }
+
+    const leftScroll = (l, width) => {
+        // console.log('leftscroll');
+
+
+
+        resultantRef.current = left.current + l;
+        if ((resultantRef.current >= (noCarousel.current - 1) * width)) {
+            resultantRef.current = (noCarousel.current - 1) * width;
+        }
+        overlayRef.current.style.transform = `translateX(-${resultantRef.current}px)`;
+
+
+        const prev = totalwidth.current;
+
+        const upComingSlide = (finalSlide.current + 1 <= noCarousel.current - 1) ? finalSlide.current + 1 : noCarousel.current - 1;
+        //console.log(upComingSlide);
+
+        const difference = Math.abs(Math.ceil(resultantRef.current) - (finalSlide.current * prev));
+        const percent = Math.floor(difference / prev * 100);
+
+        //console.log(percent);
+
+        resultantRef.current = (percent >= 15) ? upComingSlide * prev : finalSlide.current * prev;
+    }
+
+
+
+
+    const handledown = (e, tag) => {
+
+
+
+        // Prevent default only for horizontal swipes
+        if (tag === 'desktop') {
+            e.preventDefault();
+        }
+        //e.style.pointerEvents = "none";
+        //e.preventDefault();
+        //document.body.style.overflowY="hidden";
+        //console.log(document.body.style.overflowY)
+        //   e.preventDefault();
+        let leftX;
+        let info = overlayRef.current.getBoundingClientRect();
+
+
+        if (tag == 'mobile') {
+            leftX = e.touches[0].clientX - info.left;
+        }
+        else {
+            leftX = e.clientX - info.left;
+        }
+
+        startX.current = leftX;
+
+
+
+        carousel.current = true
+        // console.log(startX.current);
+
+    }
+
+
+
+    const touchmovehandler = (e) => {
+
+        handlemove(e, 'mobile');
+
+    }
+
+    const movehandler = (e) => {
+
+        handlemove(e, 'desktop');
+
+    }
+    const handlemove = (e, tag) => {
+        // e.preventDefault();
+
+
+
+        if (!carousel.current) { return; }
+
+        /*document.documentElement.style.overflowY = 'hidden';
+        document.body.style.overflowY = 'hidden';
+        document.getElementById('root').style.overflowY = 'hidden';*/
+
+
+        //  console.log(carousel.current);
+        let leftX;
+        let info = overlayRef.current.getBoundingClientRect();
+        //console.log(info)
+        let width = info.width;
+
+        if (tag == 'mobile') {
+            leftX = e.touches[0].clientX - info.left;
+        }
+        else {
+            leftX = e.clientX - info.left;
+        }
+        //  console.log(leftX);
+
+        // console.log(startX.current);
+        let finalX = leftX;
+
+        let resultant = finalX - startX.current;
+
+        if (resultant > 0) { rightScroll(resultant, width); } else { leftScroll(Math.abs(resultant), width); }
+        return;
+
+
+    }
+
+
+
+    const handleup = (e) => {
+
+        // alert('hello world')
+        // e.preventDefault();
+
+        if (carousel.current) {
+
+            finalSlide.current = resultantRef.current / totalwidth.current;
+            sliderTranslate.current = finalSlide.current;
+            left.current = resultantRef.current;
+
+            //  console.log(finalSlide.current * 100);
+            overlayRef.current.style.transform = `translateX(-${finalSlide.current * 100}%)`;
+
+
+            //console.log(left.current)
+
+        }
+        // overlayRef.current.style.pointerEvents = "auto";
+        /*document.documentElement.style.overflowY = 'visible';
+        document.body.style.overflowY = 'visible';
+        document.getElementById('root').style.overflowY = 'visible';*/
+        //document.body.style.overflowY="auto";
+        carousel.current = false;
+
+    }
     useEffect(() => {
+        fetch('https://talkiebie.nextgenwilliam.tech/img/bg-image.jpeg').then((resp) => resp.blob()).then((res) => {
 
-        // console.log(creator);
 
-        //console.log(typeof creator.imagestore );
-        //console.log(creator.imagestore)
 
-        imageall.current = Array.isArray(creator.imagestore) ? creator.imagestore : JSON.parse(creator.imagestore);
-        //  console.log(imageall.current);
-        setLoading(false);
+            setBgImage(URL.createObjectURL(res))
+
+        })
+
+
 
     }, [])
 
-    const [sliderTranslate, setSliderTranslate] = useState(0);
+    useEffect(() => {
+        // console.log(loading);
 
-    const sliderRef = useRef(null);
+        if (loading) return;
+        noCarousel.current = imageall.current.length;
+        totalwidth.current = Math.ceil(overlayRef.current.getBoundingClientRect().width);
+
+
+        const element = overlayRef.current;
+
+        const touchStartHandler = (e) => {
+            handledown(e, 'mobile');
+        };
+
+
+        const startHandler = (e) => {
+            handledown(e, 'desktop');
+        };
+
+
+
+        overlayRef.current.addEventListener('touchstart', touchStartHandler, {
+            passive: false
+        });
+
+
+        overlayRef.current.addEventListener('mousedown', startHandler, {
+            passive: false
+        });
+        return () => {
+            //console.log(overlayRef.current);
+            element.removeEventListener('touchstart', touchStartHandler);
+            element.removeEventListener('mousedown', startHandler);
+
+        }
+
+    }, [loading]);
+
+    useEffect(() => {
+        imageall.current = Array.isArray(creator.imagestore) ? creator.imagestore : JSON.parse(creator.imagestore);
+
+        document.addEventListener('touchmove', touchmovehandler, { passive: false });
+        document.addEventListener('mousemove', movehandler, { passive: false });
+
+        document.addEventListener('mouseup', handleup);
+        document.addEventListener('mouseleave', handleup);
+        document.addEventListener('touchend', handleup);
+        setLoading(false);
+
+        return () => {
+
+
+
+            document.removeEventListener('touchmove', touchmovehandler);
+            document.removeEventListener('mousemove', movehandler);
+
+
+            document.removeEventListener('touchend', handleup);
+            document.removeEventListener('mouseup', handleup);
+            document.removeEventListener('mouseleave', handleup);
+
+
+        }
+
+    }, [])
+
+
 
 
     const handleSlideControl = (tag) => {
-
+        //console.log('hello down');
+        //alert('hello diown')
         if (tag == 'left') {
-
-            setSliderTranslate(prev => {
-
-                if (prev === 0) return prev;
-                return prev + 1;
-
-            });
-
-
+            sliderTranslate.current = (sliderTranslate.current <= 0) ? 0 : sliderTranslate.current - 1;
         }
         else {
-            setSliderTranslate(prev => {
-
-                if (Math.abs(prev) === imageall.current.length - 1) return prev;
-                return prev - 1
-
-            });
-
-
+            sliderTranslate.current = (Math.abs(sliderTranslate.current) === imageall.current.length - 1) ? imageall.current.length - 1 : sliderTranslate.current + 1;
         }
 
-
+        finalSlide.current = sliderTranslate.current;
+        left.current = sliderTranslate.current * totalwidth.current;
+        overlayRef.current.style.transform = `translateX(-${sliderTranslate.current * 100}%)`;
     }
     return (
         <>
@@ -115,22 +375,22 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
                 {/* Image / locked preview */}
                 <div className="post-media">
 
-                    <div style={{ position: "absolute", top: 0, left: 0, height: "100%", width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", zIndex: "1" }} ref={sliderRef}>
+                    <div style={{ position: "absolute", top: "50%", left: 0, width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", zIndex: "1" }} ref={sliderRef}>
 
-                        <FaChevronLeft style={{ color: "#fff", fontWeight: "bold" }} onClick={(e) => handleSlideControl(`left`)} />
-                        <FaChevronRight style={{ color: "#fff", fontWeight: "bold" }} onClick={(e) => handleSlideControl(`right`)} />
+                        <FaChevronLeft style={{ color: leftcolor, fontWeight: "bold" }} onClick={(e) => handleSlideControl(`left`)} />
+                        <FaChevronRight style={{ color: rightcolor, fontWeight: "bold" }} onClick={(e) => handleSlideControl(`right`)} />
 
                     </div>
 
 
-                    <div style={{ display: "flex", transform: `translateX(${sliderTranslate * 100}%)`, transition: "transform 0.5s linear", height: "100%", width: "100%" }}>
+                    <div style={{ display: "flex", transform: `translateX(0)`, transition: "transform 0.2s linear", height: "100%", width: "100%" }} ref={overlayRef} onTransitionStart={transitionstart} onTransitionEnd={transitionend} >
                         {imageall.current.map((item, index) => (
                             item.mimetype.startsWith("image/") ? (
                                 <div style={{ flex: "0 0 100%", position: "relative", /*maxHeight: "400px", height: "400px"*/ }} key={index}>
 
                                     {<div style={{ width: "100%", height: "100%", position: "absolute" }}>
 
-                                        <img src={`${import.meta.env.VITE_PROD_API_URL}/uploads/${item['filename']}`} style={{ width: "100%", height: "100%", filter: "blur(50px) opacity(90%)" }} />
+                                        {<img src={bgImage} style={{ width: "100%", height: "100%", filter: "blur(100px) opacity(90%)" }} loading={'lazy'} />}
 
 
                                     </div>}
@@ -140,7 +400,7 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
                                         {<img
                                             src={`${import.meta.env.VITE_PROD_API_URL}/uploads/${item['filename']}`}
                                             alt="Post preview"
-                                            className={`post-image ${!isSubscribed ? 'locked1' : ''}`}
+                                            className={`post-image ${!isSubscribed ? 'locked1' : ''}`} loading={'lazy'}
 
                                         />}
 

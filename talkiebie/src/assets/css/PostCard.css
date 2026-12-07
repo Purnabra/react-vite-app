@@ -106,7 +106,7 @@
 background: #0f0f0f;
     height: 600px;
     overflow: hidden;
-
+ touch-action: pan-y;
 }
 
 @media(max-width:1100px){
@@ -121,6 +121,13 @@ background: #0f0f0f;
 }
 
 
+
+
+
+.post-media img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
 
 .post-image {
     /*  width: 100%;

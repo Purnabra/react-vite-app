@@ -78,6 +78,7 @@
     padding: 0.9rem 1rem;
     border-bottom: 1px solid #282828;
     background: #0f0f0f;
+	min-height:62px;
 }
 
 .chat-list-header h2 {
@@ -86,6 +87,7 @@
     font-size: 1.05rem;
     font-weight: 700;
     letter-spacing: 0.5px;
+	color:rgb(199, 212, 239);
 }
 
 .chat-list-header-actions {
@@ -100,12 +102,12 @@
     font-size: 1rem;
     padding: 0.35rem 0.5rem;
     border-radius: 6px;
-    color: #111;
+    color: rgb(199, 212, 239);
 }
 
-.chat-list-header-btn:hover {
+/*.chat-list-header-btn:hover {
     background: #f3f4f6;
-}
+}*/
 
 .chat-list-subheader {
     display: flex;
@@ -243,9 +245,14 @@
     font-size: 0.9rem;
     font-weight: 600;
     color: #111;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+	overflow: hidden;
+	display:flex;
+	gap:0.3rem;
+	width:80%;
+	justify-content:space-between;
+   /* white-space: nowrap;
+    
+    text-overflow: ellipsis;*/
 }
 
 .chat-list-row-verified {
@@ -255,7 +262,18 @@
 .chat-list-row-username {
     color: #9ca3af;
     font-weight: 400;
+	width: 50%;
+	min-width:50%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color:#fff;
+	font-weight:bold;
+	font-size:16px;
+	
 }
+
+
 
 .chat-list-row-time {
     font-size: 0.72rem;

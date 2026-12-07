@@ -33,3 +33,25 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.searchinput{
+	
+	width:100%;
+	
+	outline:none;
+	appearance:none;
+	border:none;
+	background: rgb(15, 15, 15);
+	color:rgb(199, 212, 239);
+	--webkit-appearance:none;
+	font-size:16px;
+	font-weight:600
+
+	
+}
+.searchinput::placeholder{
+	
+	color:rgb(93, 98, 106);
+	
+	
+}

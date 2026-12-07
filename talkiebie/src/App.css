@@ -11,6 +11,7 @@ body,
   text-size-adjust: 100%;
   background: #0f0f0f;
   overflow-x: clip;
+  overscroll-behavior-y: none;
   /* page never scrolls */
 }
 
@@ -25,20 +26,15 @@ body,
     min-height: 100%;
     overflow-y: visible;
     margin: 0;
-    /* overflow: hidden;*/
+   
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* page never scrolls */
+	overscroll-behavior-y: auto;
+    
   }
 
-  body {
-
-    overflow-y: scroll;
-    scrollbar-width: none;
-
-
-  }
+ 
 }
 
 

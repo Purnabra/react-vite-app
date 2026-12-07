@@ -7,6 +7,8 @@ const Profile = () => {
 
     //const { setDisplay } = useContext(AppContext);
     const { setAlertPopup, setAlertMessage, setAlertColor, setDisplay } = useContext(AppContext);
+	
+	const notAllowedExtension=useRef(['image/gif','image/avif','image/webp'])
     const navigate = useNavigate();
     /*  const elements = [];
   
@@ -16,6 +18,7 @@ const Profile = () => {
   
           );
       }*/
+	  
 
     const [imageloaded, setImageLoaded] = useState(false);
 
@@ -23,11 +26,22 @@ const Profile = () => {
     const [string, setString] = useState(null);
 
     const [imageSrc, setImageSrc] = useState(null);
+	    const [imageBgSrc, setImageBgSrc] = useState(null);
+		
+	const [profileData, setProfileData] = useState({
+    username: '',
+    displayname: '',
+    bio: '',
+    location: ''
+});
+
     /*'/img/avatar.jpg'*/
 
     const profileformRef = useRef(null);
     const profileimageRef = useRef(null);
+	   const bgimageRef = useRef(null);
     const fakeimageRef = useRef(null);
+	    const fakebgimageRef = useRef(null);
     const usernameRef = useRef(null);
 
     //  const formRef=useRef(null);
@@ -72,6 +86,10 @@ const Profile = () => {
             if (profileimageRef.current) {
                 profileimageRef.current.value = "";
             }
+			
+			 if (bgimageRef.current) {
+                bgimageRef.current.value = "";
+            }
             if (data.status) {
                 setAlertColor('rgb(94, 223, 94)');
             }
@@ -92,21 +110,76 @@ const Profile = () => {
 
 
     const handleloadimage = (e) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            setImageSrc(e.target.result);
-            fakeimageRef.current.src = e.target.result
+			e.preventDefault();
+     
+		
+			 const file = e.target.files[0];
+			 
+			 	console.log(file);
+			 	if(file.type.split('/')[0]==='video' || file.type.split('/')[0]==='audio'){
+			
+			
+			    setAlertColor('#ee1717');
+				  setAlertPopup(true);
+            setAlertMessage("Audio and video files are not supported.");
+            setTimeout(() => {
+                setAlertPopup(false);
+                setAlertMessage('');
+            }, 2000);
+			
+			return;
+			
+			
+			
+		}
+		
+		if(notAllowedExtension.current.includes(file.type)){
+			
+			    setAlertColor('#ee1717');
+				  setAlertPopup(true);
+            setAlertMessage("Unsupported image format. Please upload an image in a supported format. AVIF, GIF, and WebP files are not allowed.");
+            setTimeout(() => {
+                setAlertPopup(false);
+                setAlertMessage('');
+            }, 2000);
+			
+			return;
+			
+		}
+				
+
+				 setImageSrc(URL.createObjectURL(file));
+
+    }
+	
+	    const handlebgloadimage = (e) => {
+				e.preventDefault();
+				 const file = e.target.files[0];
+				
+				//console.log(URL.createObjectURL(file));
+				 setImageBgSrc(URL.createObjectURL(file));
+       /* const reader = new FileReader();
+        reader.onload = (e1) => {
+			//e.preventDefault();
+            setImageBgSrc(e1.target.result);
+			
+			
+			
+			
+			
+			
+           // fakebgimageRef.current.src = e.target.result
 
         }
         const file = e.target.files[0];
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(file);*/
     }
     useEffect(() => {
         const store = JSON.parse(localStorage.getItem('loggedUser'));
 
         // console.log(store);
         // console.log();
-        usernameRef.current.value = store['username'];
+        //usernameRef.current.value = store['username'];
 
         setString(store['username'][0].toUpperCase() + store['username'][1])
 
@@ -124,8 +197,6 @@ const Profile = () => {
             if (data.status == false) {
                 return;
 
-
-
             }
 
 
@@ -135,10 +206,22 @@ const Profile = () => {
 
 
             }
+			
+			  if (data.data[0]['bgimage'] != '') {
+                setImageBgSrc(`${import.meta.env.VITE_PROD_API_URL}` + data.data[0]['bgimage']);
+
+
+            }
+			else{
+				
+				setImageBgSrc(`/img/bgimage.webp`);
+				
+			}
+			
 
             setImageLoaded(true);
 
-            profileformRef.current.displayname.value = data.data[0]['display_name'];
+          /*  profileformRef.current.displayname.value = data.data[0]['display_name'];
             if (data.data[0]['display_name'] !== '') {
                 // profileformRef.current.displayname.click();
                 const div = profileformRef.current.displayname.previousElementSibling;
@@ -150,10 +233,13 @@ const Profile = () => {
                 div.style.display = '';
             }
             profileformRef.current.location.value = data.data[0]['location'];
-            if (data.data[0]['location'] !== '') {
+			*/
+	
+			setProfileData({...profileData,username:store['username'],displayname:data.data[0]['display_name'],bio:data.data[0]['bio'],location:data.data[0]['location']})
+           /* if (data.data[0]['location'] !== '') {
                 const div = profileformRef.current.location.previousElementSibling;
                 div.style.display = '';
-            }
+            }*/
 
         });
 
@@ -167,7 +253,7 @@ const Profile = () => {
 
 
 
-            {(<div className="conversation-setting" style={{ position: "relative", background: "rgb(15, 15, 15)" }}>
+            {imageloaded && (<div className="conversation-setting" style={{ position: "relative", background: "rgb(15, 15, 15)" }}>
 
 
                 <div className="convenav" style={{ height: "61px", position: "static", width: "100%", zIndex: "1" }}>
@@ -196,20 +282,26 @@ const Profile = () => {
                 </div>
                 {/* <div style={{ height: "61px" }}></div>*/}
                 <div style={{ background: "#0f0f0f", scrollbarWidth: "none" }} className='setting-right-theme'>
-                    <div style={{ width: "100%", height: "160px", borderBottom: "1px solid rgb(91, 89, 89)", position: "relative" }}>
+                    <div style={{ width: "100%", height: "200px", borderBottom: "1px solid #282828",background: "#2c2a2a", position: "relative" }}>
+					
+					
+					  
+					<img src={imageBgSrc} style={{objectFit:"contain", width:"100%",maxHeight:"100%"}}  loading={'lazy'}/>
+					  <div style={{ position: "absolute", bottom: "10px", right: "30px", zIndex: "1"}}>
 
-
+                                < FaEdit size={22} style={{ color: " white" }} onClick={(e)=>bgimageRef.current.click()}/>
+                            </div>
 
 
                         {/*<img src="/img/avatar.jpg" style={{ width: "100%", height: "100%" }} />*/}
 
                         <div class="profile-avatar-container" style={{
-                            position: "relative",
-                            height: "150px",
-                            width: "150px",
+                            position: "absolute",
+                            height: "120px",
+                            width: "120px",
                             bottom: "-50px",
-                            left: "50%",
-                            transform: "translateX(-50%)",
+                            left: "1%",
+                            transform: "translate3d(1%,0%,0%)",
                             borderRadius: "50%",
                             overflow: "hidden",
                             backgroundColor: "#090909",
@@ -222,7 +314,7 @@ const Profile = () => {
                                 < FaEdit size={22} style={{ color: " white" }} />
                             </div>
                             {
-                                (imageSrc) ? <img src={imageSrc} style={{ height: "100%", width: "100%", borderRadius: "50%" }} alt={string} ref={fakeimageRef} /> : <div class="profile-avatar-ring " onClick={() => profileimageRef.current.click()}>{string}</div>
+                                (imageSrc) ? <img src={imageSrc} style={{ height: "100%", width: "100%", borderRadius: "50%" }} alt={string}  loading={'lazy'} /> : <div class="profile-avatar-ring " onClick={() => profileimageRef.current.click()}>{string}</div>
 
 
 
@@ -243,8 +335,8 @@ const Profile = () => {
                     </div>
 
                     <form id="profileform" name="profileform" ref={profileformRef}>
-
-                        <input type="file" name="profileimage" id="profileimage" ref={profileimageRef} style={{ display: "none" }} onChange={handleloadimage} />
+ <input type="file" name="bgimage" id="bgimage" ref={bgimageRef} style={{ display: "none" }} onChange={handlebgloadimage}   accept="image/*" />
+                        <input type="file" name="profileimage" id="profileimage" ref={profileimageRef} style={{ display: "none" }} onChange={handleloadimage} accept="image/*" />
                         <div style={{ display: "flex", alignItems: "center", width: "95%", flexDirection: "column", gap: "40px", justifyContent: "center", margin: "10px auto", }} id="profileItem">
 
 
@@ -253,16 +345,16 @@ const Profile = () => {
 
                                 <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", }} align="center" >Username</div>
 
-                                <input type="text" name='username' id="username" placeholder='Username' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "15px", padding: "15px", borderRadius: "8px", cursor: "not-allowed" }} ref={usernameRef} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Username')} readOnly />
+                                <input type="text" name='username' id="username" placeholder='Username' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "15px", padding: "15px", borderRadius: "8px", cursor: "not-allowed" }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Username')} value={profileData.username} readOnly />
                             </div>
 
 
 
                             <div style={{ width: "100%", margin: "0 auto", position: "relative" }}>
 
-                                <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "none" }} align="center">Display name</div>
+                                <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "block" }} align="center">Display name</div>
 
-                                <input type="text" name='displayname' id="displayname" placeholder='Display name' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "15px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Display name')} />
+                                <input type="text" name='displayname' id="displayname" placeholder='Display name' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "15px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Display name')} onChange={(e)=>setProfileData({...profileData,displayname:e.target.value})} value={profileData.displayname} />
                             </div>
 
 
@@ -271,9 +363,9 @@ const Profile = () => {
 
                             <div style={{ width: "100%", position: "relative" }}>
 
-                                <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "none" }} align="center">Bio</div>
+                                <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray",  display: "block"}} align="center">Bio</div>
 
-                                <textarea rows={5} placeholder='Bio' id="bio" name="bio" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", color: "white", fontWeight: "500", fontSize: "15px", borderRadius: "8px", resize: "none", overflow: "hidden", padding: "12px", margin: 0 }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Bio')}></textarea>
+                                <textarea rows={5} placeholder='Bio' id="bio" name="bio" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", color: "white", fontWeight: "500", fontSize: "15px", borderRadius: "8px", resize: "none", overflow: "hidden", padding: "12px", margin: 0 }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Bio')} onChange={(e)=>setProfileData({...profileData,bio:e.target.value})} value={profileData.bio}></textarea>
 
 
                                 {/*<input type="text" name='username' id="username" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "600", fontSize: "15px", padding: "15px", borderRadius: "8px", }} /> */}
@@ -283,9 +375,9 @@ const Profile = () => {
 
                             <div style={{ width: "100%", position: "relative" }}>
 
-                                {<div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "none" }} align="center">Location</div>}
+                                {<div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "block" }} align="center">Location</div>}
 
-                                <input type="text" name='location' id="location" placeholder='Location' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "16px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Location')} />
+                                <input type="text" name='location' id="location" placeholder='Location' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "16px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Location')} onChange={(e)=>setProfileData({...profileData,location:e.target.value})} value={profileData.location} />
 
 
                                 {/*<input type="text" name='username' id="username" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "600", fontSize: "15px", padding: "15px", borderRadius: "8px", }} /> */}

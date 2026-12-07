@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import { posts } from './data/posts';
 import AppContext from './context/AppContext';
 import Home from './components/Home';
+import HomeCheck from './components/HomeCheck';
 import Chat from './components/Chat';
 import Auth from "./auth/Auth";
 import ProtectedRoute from './components/ProtectedRoute';
@@ -36,6 +37,7 @@ export default function App() {
   const [url, setUrl] = useState(null);
   const [activeTab, setActiveTab] = useState('home');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [checkManualRedirect,setCheckManualRedirect]=useState(true);
   const [subscribedIds, setSubscribedIds] = useState([2, 3]); // sample subscribed creators
   const [stickyHeaderWidth, setstickyHeaderWidth] = useState([2, 3]); // sample subscribed creators
   const [alertPopup, setAlertPopup] = useState(false);
@@ -82,8 +84,9 @@ export default function App() {
     display,
     setDisplay,
     showLimitAlert,
-    setShowLimitAlert
-
+    setShowLimitAlert,
+	checkManualRedirect,
+	setCheckManualRedirect
   }
   useEffect(() => {
     document.querySelectorAll('img').forEach(img => {
@@ -114,6 +117,7 @@ export default function App() {
               <Route path="/login" element={<Auth />}></Route>
               <Route path="/register" element={<Auth />}></Route>
               <Route path="/logout" element={<Logout />}></Route>
+			   <Route path="/hometest" element={<HomeCheck />}></Route>
               <Route element={<ProtectedRoute />}>
                 <Route path="/" element={<Home />}></Route>
                 <Route path="/createpost" element={<CreatePostUi />}></Route>
@@ -132,7 +136,6 @@ export default function App() {
                 <Route path="/setting/mobile/privacy/profileprivacy" element={<SettingRightPanel />}></Route>
 
                 <Route path="/setting/mobile/privacy/blockuser" element={<SettingRightPanel />}></Route>
-
 
                 <Route path="/setting/profile" element={<Settings />}></Route>
                 <Route path="/setting/account" element={<Settings />}></Route>

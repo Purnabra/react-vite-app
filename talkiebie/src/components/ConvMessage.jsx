@@ -36,7 +36,7 @@ const ConvMessage = ({ html }) => {
                     return <div key={index} className="senderContainer arrowm">
                         <div className="sender mepop">
 
-                            {(item.mode == 'audio') ? <AudioControl mode={"sender"} status={item.status} audioFileName={`https://carried-overturn-joystick.ngrok-free.dev/uploads/${item.message}-final.webm`} /> : <div className="thereply">
+                            {(item.mode == 'audio') ? <AudioControl mode={"sender"} status={item.status} audioFileName={`${import.meta.env.VITE_PROD_API_URL}/audio/${item.message}-final.webm`} /> : <div className="thereply">
                                 <p>{item.message}</p>
                                 <div className="time">
                                     <p>{formatter.format(new Date(item.time))}</p>
@@ -61,7 +61,7 @@ const ConvMessage = ({ html }) => {
                         <div className="reciver mepop">
 
 
-                            {(item.mode == 'audio') ? <AudioControl mode={"receiver"} status={item.status} audioFileName={`https://carried-overturn-joystick.ngrok-free.dev/uploads/${item.message}-final.webm`} /> : <div className="thereply">
+                            {(item.mode == 'audio') ? <AudioControl mode={"receiver"} status={item.status} audioFileName={`${import.meta.env.VITE_PROD_API_URL}/audio/${item.message}-final.webm`} /> : <div className="thereply">
                                 <p>{item.message}</p>
                                 <div className="time">
                                     <p>{formatter.format(new Date(item.time))}</p>
