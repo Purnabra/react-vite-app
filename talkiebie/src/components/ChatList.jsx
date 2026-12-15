@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { TbBackground } from 'react-icons/tb';
 
 import { useNavigate } from 'react-router-dom';
+import EmptyState from "./EmptyState";
 
 const ChatList = ({ selectedUserId, isChatOpen, users, setUsers }) => {
     const [activeFilter, setActiveFilter] = useState('All');
@@ -49,8 +50,12 @@ const ChatList = ({ selectedUserId, isChatOpen, users, setUsers }) => {
     useEffect(() => {
 
 
-        if (users.length < 1) return;
-        console.log(users);
+        if (users.length < 1){
+			  setLoading(false);
+			return;
+			
+		} 
+//console.log(users);
         setLoading(false);
         settempusers(users);
 
@@ -90,17 +95,18 @@ const ChatList = ({ selectedUserId, isChatOpen, users, setUsers }) => {
                         setarrowcolor("rgb(199, 212, 239)");
 
 
-                    }}><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" /></svg>) : (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style={{ height: "25px", width: "25px" }} fill={crosscolor} onClick={(e) => {
+                    }} onClick={()=>navigate('/',{replace:true})}><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" /></svg>) : (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style={{ height: "25px", width: "25px" }} fill={crosscolor} onClick={(e) => {
 
                         setIsSearchText(false); setsearchInput(''); setmagnifyglasscolor("rgb(199, 212, 239)")
 
                     }}><path d="M504.6 148.5C515.9 134.9 514.1 114.7 500.5 103.4C486.9 92.1 466.7 93.9 455.4 107.5L320 270L184.6 107.5C173.3 93.9 153.1 92.1 139.5 103.4C125.9 114.7 124.1 134.9 135.4 148.5L278.3 320L135.4 491.5C124.1 505.1 125.9 525.3 139.5 536.6C153.1 547.9 173.3 546.1 184.6 532.5L320 370L455.4 532.5C466.7 546.1 486.9 547.9 500.5 536.6C514.1 525.3 515.9 505.1 504.6 491.5L361.7 320L504.6 148.5z" /></svg>)}
-                    {(!isSearchText) ? <h2>MESSAGES</h2> : <input type="text" name="search" id="search" placeholder={'Search'} className="searchinput" maxlength="30" ref={elem} value={searchinput} onChange={handleInputChange} />}
+                    {(!isSearchText) ? <h2>MESSAGES</h2> : <input type="text" name="search" id="search" placeholder={'Search'} className="searchinput" maxLength="30" ref={elem} value={searchinput} onChange={handleInputChange} />}
                     <div className="chat-list-header-actions">
 
 
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style={{ height: "25px", width: "25px" }} fill={magnifyglasscolor} onMouseOver={(e) => {
                             (isSearchText) ? setmagnifyglasscolor("rgb(93, 98, 106)") : setmagnifyglasscolor("#0091ea");
+
 
                         }} onMouseOut={(e) => {
 
@@ -158,9 +164,9 @@ const ChatList = ({ selectedUserId, isChatOpen, users, setUsers }) => {
 
                 {/* Conversation list */}
                 <div className="chat-list-items">
-                    {tempusers.map((user) => (
+                    {(tempusers.length>0) ? (tempusers.map((user) => (
 
-                        <>
+                     
 
                             <button
                                 key={user.id}
@@ -169,10 +175,10 @@ const ChatList = ({ selectedUserId, isChatOpen, users, setUsers }) => {
                                 onClick={() => {
                                     //  console.log(isChatOpen);
                                     if (isChatOpen) {
-                                        navigate(`/chat/${btoa(user.id)}`, { replace: true });
+                                        navigate(`/chat/${btoa(user.id)}/${user.subid}`, { replace: true });
                                     }
                                     else {
-                                        navigate(`/chat/${btoa(user.id)}`, { replace: true });
+                                        navigate(`/chat/${btoa(user.id)}/${user.subid}`, { replace: true });
                                         // onSelectUser(user);
                                     }
                                 }}
@@ -219,9 +225,9 @@ const ChatList = ({ selectedUserId, isChatOpen, users, setUsers }) => {
                                     </div>
                                 </div>
                             </button>
-                        </>
+                        
 
-                    ))}
+                    ))) : <EmptyState/>}
                 </div>
             </div>)}
         </>

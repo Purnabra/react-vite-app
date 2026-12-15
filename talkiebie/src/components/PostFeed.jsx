@@ -41,6 +41,12 @@ export default function PostFeed({ creators, subscribedIds, onSubscribe }) {
     }, [])
     return (
         <>      {!loading && <div className="feed"  >
+		
+		
+		
+		
+		
+		
 
             {(posts.length !== 0) ?
                 posts.map((post) => (

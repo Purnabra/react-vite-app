@@ -7,8 +7,8 @@ const Profile = () => {
 
     //const { setDisplay } = useContext(AppContext);
     const { setAlertPopup, setAlertMessage, setAlertColor, setDisplay } = useContext(AppContext);
-	
-	const notAllowedExtension=useRef(['image/gif','image/avif','image/webp'])
+
+    const notAllowedExtension = useRef(['image/gif', 'image/avif', 'image/webp'])
     const navigate = useNavigate();
     /*  const elements = [];
   
@@ -18,7 +18,7 @@ const Profile = () => {
   
           );
       }*/
-	  
+
 
     const [imageloaded, setImageLoaded] = useState(false);
 
@@ -26,22 +26,22 @@ const Profile = () => {
     const [string, setString] = useState(null);
 
     const [imageSrc, setImageSrc] = useState(null);
-	    const [imageBgSrc, setImageBgSrc] = useState(null);
-		
-	const [profileData, setProfileData] = useState({
-    username: '',
-    displayname: '',
-    bio: '',
-    location: ''
-});
+    const [imageBgSrc, setImageBgSrc] = useState(null);
+
+    const [profileData, setProfileData] = useState({
+        username: '',
+        displayname: '',
+        bio: '',
+        location: ''
+    });
 
     /*'/img/avatar.jpg'*/
 
     const profileformRef = useRef(null);
     const profileimageRef = useRef(null);
-	   const bgimageRef = useRef(null);
+    const bgimageRef = useRef(null);
     const fakeimageRef = useRef(null);
-	    const fakebgimageRef = useRef(null);
+    const fakebgimageRef = useRef(null);
     const usernameRef = useRef(null);
 
     //  const formRef=useRef(null);
@@ -86,8 +86,8 @@ const Profile = () => {
             if (profileimageRef.current) {
                 profileimageRef.current.value = "";
             }
-			
-			 if (bgimageRef.current) {
+
+            if (bgimageRef.current) {
                 bgimageRef.current.value = "";
             }
             if (data.status) {
@@ -110,69 +110,69 @@ const Profile = () => {
 
 
     const handleloadimage = (e) => {
-			e.preventDefault();
-     
-		
-			 const file = e.target.files[0];
-			 
-			 	console.log(file);
-			 	if(file.type.split('/')[0]==='video' || file.type.split('/')[0]==='audio'){
-			
-			
-			    setAlertColor('#ee1717');
-				  setAlertPopup(true);
+        e.preventDefault();
+
+
+        const file = e.target.files[0];
+
+        console.log(file);
+        if (file.type.split('/')[0] === 'video' || file.type.split('/')[0] === 'audio') {
+
+
+            setAlertColor('#ee1717');
+            setAlertPopup(true);
             setAlertMessage("Audio and video files are not supported.");
             setTimeout(() => {
                 setAlertPopup(false);
                 setAlertMessage('');
             }, 2000);
-			
-			return;
-			
-			
-			
-		}
-		
-		if(notAllowedExtension.current.includes(file.type)){
-			
-			    setAlertColor('#ee1717');
-				  setAlertPopup(true);
+
+            return;
+
+
+
+        }
+
+        if (notAllowedExtension.current.includes(file.type)) {
+
+            setAlertColor('#ee1717');
+            setAlertPopup(true);
             setAlertMessage("Unsupported image format. Please upload an image in a supported format. AVIF, GIF, and WebP files are not allowed.");
             setTimeout(() => {
                 setAlertPopup(false);
                 setAlertMessage('');
             }, 2000);
-			
-			return;
-			
-		}
-				
 
-				 setImageSrc(URL.createObjectURL(file));
-
-    }
-	
-	    const handlebgloadimage = (e) => {
-				e.preventDefault();
-				 const file = e.target.files[0];
-				
-				//console.log(URL.createObjectURL(file));
-				 setImageBgSrc(URL.createObjectURL(file));
-       /* const reader = new FileReader();
-        reader.onload = (e1) => {
-			//e.preventDefault();
-            setImageBgSrc(e1.target.result);
-			
-			
-			
-			
-			
-			
-           // fakebgimageRef.current.src = e.target.result
+            return;
 
         }
+
+
+        setImageSrc(URL.createObjectURL(file));
+
+    }
+
+    const handlebgloadimage = (e) => {
+        e.preventDefault();
         const file = e.target.files[0];
-        reader.readAsDataURL(file);*/
+
+        //console.log(URL.createObjectURL(file));
+        setImageBgSrc(URL.createObjectURL(file));
+        /* const reader = new FileReader();
+         reader.onload = (e1) => {
+             //e.preventDefault();
+             setImageBgSrc(e1.target.result);
+         	
+         	
+         	
+         	
+         	
+         	
+            // fakebgimageRef.current.src = e.target.result
+ 
+         }
+         const file = e.target.files[0];
+         reader.readAsDataURL(file);*/
     }
     useEffect(() => {
         const store = JSON.parse(localStorage.getItem('loggedUser'));
@@ -195,51 +195,53 @@ const Profile = () => {
 
             // profileimageRef.current.value = "";
             if (data.status == false) {
+                setProfileData({ ...profileData, username: store['username'], displayname: '', bio: '', location: '' });
+                setImageLoaded(true);
                 return;
 
             }
 
 
 
-            if (data.data[0]['image'] != '') {
+            if (data.data[0]['image'] != '' && data.data[0]['image'] !== null) {
                 setImageSrc(`${import.meta.env.VITE_PROD_API_URL}` + data.data[0]['image']);
 
 
             }
-			
-			  if (data.data[0]['bgimage'] != '') {
+
+            if (data.data[0]['bgimage'] != '' && data.data[0]['bgimage'] !== null) {
                 setImageBgSrc(`${import.meta.env.VITE_PROD_API_URL}` + data.data[0]['bgimage']);
 
 
             }
-			else{
-				
-				setImageBgSrc(`/img/bgimage.webp`);
-				
-			}
-			
+            else {
+
+                setImageBgSrc(`/img/bgimage.webp`);
+
+            }
+
 
             setImageLoaded(true);
 
-          /*  profileformRef.current.displayname.value = data.data[0]['display_name'];
-            if (data.data[0]['display_name'] !== '') {
-                // profileformRef.current.displayname.click();
-                const div = profileformRef.current.displayname.previousElementSibling;
-                div.style.display = '';
-            }
-            profileformRef.current.bio.value = data.data[0]['bio'];
-            if (data.data[0]['bio'] !== '') {
-                const div = profileformRef.current.bio.previousElementSibling;
-                div.style.display = '';
-            }
-            profileformRef.current.location.value = data.data[0]['location'];
-			*/
-	
-			setProfileData({...profileData,username:store['username'],displayname:data.data[0]['display_name'],bio:data.data[0]['bio'],location:data.data[0]['location']})
-           /* if (data.data[0]['location'] !== '') {
-                const div = profileformRef.current.location.previousElementSibling;
-                div.style.display = '';
-            }*/
+            /*  profileformRef.current.displayname.value = data.data[0]['display_name'];
+              if (data.data[0]['display_name'] !== '') {
+                  // profileformRef.current.displayname.click();
+                  const div = profileformRef.current.displayname.previousElementSibling;
+                  div.style.display = '';
+              }
+              profileformRef.current.bio.value = data.data[0]['bio'];
+              if (data.data[0]['bio'] !== '') {
+                  const div = profileformRef.current.bio.previousElementSibling;
+                  div.style.display = '';
+              }
+              profileformRef.current.location.value = data.data[0]['location'];
+              */
+
+            setProfileData({ ...profileData, username: store['username'], displayname: data.data[0]['display_name'], bio: data.data[0]['bio'], location: data.data[0]['location'] })
+            /* if (data.data[0]['location'] !== '') {
+                 const div = profileformRef.current.location.previousElementSibling;
+                 div.style.display = '';
+             }*/
 
         });
 
@@ -256,7 +258,7 @@ const Profile = () => {
             {imageloaded && (<div className="conversation-setting" style={{ position: "relative", background: "rgb(15, 15, 15)" }}>
 
 
-                <div className="convenav" style={{ height: "61px", position: "static", width: "100%", zIndex: "1" }}>
+                <div className="convenav" style={{ height: "62px", position: "static", width: "100%", zIndex: "1" }}>
 
                     {/* Left Section: Back button & User Info */}
                     <div className="conveuser" style={{ justifyContent: "space-between", width: "100%" }}  >
@@ -282,20 +284,20 @@ const Profile = () => {
                 </div>
                 {/* <div style={{ height: "61px" }}></div>*/}
                 <div style={{ background: "#0f0f0f", scrollbarWidth: "none" }} className='setting-right-theme'>
-                    <div style={{ width: "100%", height: "200px", borderBottom: "1px solid #282828",background: "#2c2a2a", position: "relative" }}>
-					
-					
-					  
-					<img src={imageBgSrc} style={{objectFit:"contain", width:"100%",maxHeight:"100%"}}  loading={'lazy'}/>
-					  <div style={{ position: "absolute", bottom: "10px", right: "30px", zIndex: "1"}}>
+                    <div style={{ width: "100%", height: "200px", borderBottom: "1px solid #282828", background: "#2c2a2a", position: "relative" }}>
 
-                                < FaEdit size={22} style={{ color: " white" }} onClick={(e)=>bgimageRef.current.click()}/>
-                            </div>
+
+
+                        <img src={imageBgSrc} style={{ objectFit: "contain", width: "100%", maxHeight: "100%" }} loading={'lazy'} />
+                        <div style={{ position: "absolute", bottom: "10px", right: "30px", zIndex: "1" }}>
+
+                            < FaEdit size={22} style={{ color: " white" }} onClick={(e) => bgimageRef.current.click()} />
+                        </div>
 
 
                         {/*<img src="/img/avatar.jpg" style={{ width: "100%", height: "100%" }} />*/}
 
-                        <div class="profile-avatar-container" style={{
+                        <div className="profile-avatar-container" style={{
                             position: "absolute",
                             height: "120px",
                             width: "120px",
@@ -314,7 +316,7 @@ const Profile = () => {
                                 < FaEdit size={22} style={{ color: " white" }} />
                             </div>
                             {
-                                (imageSrc) ? <img src={imageSrc} style={{ height: "100%", width: "100%", borderRadius: "50%" }} alt={string}  loading={'lazy'} /> : <div class="profile-avatar-ring " onClick={() => profileimageRef.current.click()}>{string}</div>
+                                (imageSrc) ? <img src={imageSrc} style={{ height: "100%", width: "100%", borderRadius: "50%" }} alt={string} loading={'lazy'} /> : <div className="profile-avatar-ring " onClick={() => profileimageRef.current.click()}>{string}</div>
 
 
 
@@ -335,7 +337,7 @@ const Profile = () => {
                     </div>
 
                     <form id="profileform" name="profileform" ref={profileformRef}>
- <input type="file" name="bgimage" id="bgimage" ref={bgimageRef} style={{ display: "none" }} onChange={handlebgloadimage}   accept="image/*" />
+                        <input type="file" name="bgimage" id="bgimage" ref={bgimageRef} style={{ display: "none" }} onChange={handlebgloadimage} accept="image/*" />
                         <input type="file" name="profileimage" id="profileimage" ref={profileimageRef} style={{ display: "none" }} onChange={handleloadimage} accept="image/*" />
                         <div style={{ display: "flex", alignItems: "center", width: "95%", flexDirection: "column", gap: "40px", justifyContent: "center", margin: "10px auto", }} id="profileItem">
 
@@ -354,7 +356,7 @@ const Profile = () => {
 
                                 <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "block" }} align="center">Display name</div>
 
-                                <input type="text" name='displayname' id="displayname" placeholder='Display name' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "15px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Display name')} onChange={(e)=>setProfileData({...profileData,displayname:e.target.value})} value={profileData.displayname} />
+                                <input type="text" name='displayname' id="displayname" placeholder='Display name' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "15px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Display name')} onChange={(e) => setProfileData({ ...profileData, displayname: e.target.value })} value={profileData.displayname} />
                             </div>
 
 
@@ -363,9 +365,9 @@ const Profile = () => {
 
                             <div style={{ width: "100%", position: "relative" }}>
 
-                                <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray",  display: "block"}} align="center">Bio</div>
+                                <div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "block" }} align="center">Bio</div>
 
-                                <textarea rows={5} placeholder='Bio' id="bio" name="bio" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", color: "white", fontWeight: "500", fontSize: "15px", borderRadius: "8px", resize: "none", overflow: "hidden", padding: "12px", margin: 0 }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Bio')} onChange={(e)=>setProfileData({...profileData,bio:e.target.value})} value={profileData.bio}></textarea>
+                                <textarea rows={5} placeholder='Bio' id="bio" name="bio" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", color: "white", fontWeight: "500", fontSize: "15px", borderRadius: "8px", resize: "none",  padding: "12px", margin: 0 }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Bio')} onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })} value={profileData.bio}>{profileData.bio}</textarea>
 
 
                                 {/*<input type="text" name='username' id="username" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "600", fontSize: "15px", padding: "15px", borderRadius: "8px", }} /> */}
@@ -377,7 +379,7 @@ const Profile = () => {
 
                                 {<div style={{ position: "absolute", top: "-11px", background: "#0f0f0f", left: "10px", padding: "0px 3px 0px 3px", fontSize: "13px", color: "gray", display: "block" }} align="center">Location</div>}
 
-                                <input type="text" name='location' id="location" placeholder='Location' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "16px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Location')} onChange={(e)=>setProfileData({...profileData,location:e.target.value})} value={profileData.location} />
+                                <input type="text" name='location' id="location" placeholder='Location' style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "500", fontSize: "16px", padding: "15px", borderRadius: "8px", }} onFocus={handlFocus} onBlur={(e) => handlBlur(e, 'Location')} onChange={(e) => setProfileData({ ...profileData, location: e.target.value })} value={profileData.location} />
 
 
                                 {/*<input type="text" name='username' id="username" style={{ width: "100%", height: "100%", background: "#0f0f0f", border: "1px solid rgb(91, 89, 89)", outline: "none", color: "white", fontWeight: "600", fontSize: "15px", padding: "15px", borderRadius: "8px", }} /> */}

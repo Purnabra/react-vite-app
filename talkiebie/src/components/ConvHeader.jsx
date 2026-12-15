@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useContext,useEffect,useState} from 'react';
 import {
     FaStar,
     FaBell,
@@ -12,14 +12,28 @@ import {
     FaPencilAlt    // For the edit pencil
 } from 'react-icons/fa';
 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,useParams,useLocation } from 'react-router-dom';
 import AllConnection from '../context/AllConnection';
+import AppContext from '../context/AppContext';
 
-const ConvHeader = ({ setLeftOptionsDisplay,
-    username = "hannah ✨ message me cutie 😊"
+const ConvHeader = ({ setLeftOptionsDisplay,username=[]
 }) => {
+	
+	/*,
+    username = "hannah ✨ message me cutie 😊"*/
     const navigate = useNavigate();
-    const { socket, manualclose } = React.useContext(AllConnection);
+	
+	const location=useLocation();
+	//console.log(location);
+    const { socket, manualclose } = useContext(AllConnection);
+
+		
+	
+			
+	//	console.log(username);	
+			
+	
+	
     const removeConnection = () => {
         /* socket.current.send(JSON.stringify({ type: "audio-terminate", message: "you terminated the audio" }));*/
         /* manualclose.current = true;
@@ -35,6 +49,10 @@ const ConvHeader = ({ setLeftOptionsDisplay,
         navigate('/chat', { replace: true })
 
     }
+	
+
+	
+	
     return (
         <div className="convenav">
 
@@ -47,11 +65,11 @@ const ConvHeader = ({ setLeftOptionsDisplay,
 
                 <div className="user-details">
                     {/* USERNAME ROW */}
-                    <div className="user-name-row">
-                        <h4>{username}</h4>
-                        <FaCheckCircle className="verified-badge" />
-                        <FaPencilAlt className="edit-icon" />
-                    </div>
+						<div className="user-name-row">
+                        <h4>{username[0]?.displayname ?? null}</h4>
+                       {/*<FaCheckCircle className="verified-badge" />
+                        <FaPencilAlt className="edit-icon" />*/}
+						</div>
 
                     {/* SUB MENU ROW */}
                     <div className="user-sub-menu">

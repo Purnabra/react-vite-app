@@ -9,6 +9,7 @@ import HomeCheck from './components/HomeCheck';
 import Chat from './components/Chat';
 import Auth from "./auth/Auth";
 import ProtectedRoute from './components/ProtectedRoute';
+import PersonalProfile from './components/PersonalProfile';
 import ChatUser from './components/ChatUser';
 import Settings from './components/Settings';
 import Profile from './components/Profile';
@@ -52,17 +53,28 @@ export default function App() {
   // Posts from subscribed creators show in feed
   const feedPosts = posts.filter((p) => subscribedIds.includes(p.creatorId));
   const [data, setData] = useState([]);
-
+ const [users, setUsers] = useState([]);
   const connmap = useRef(new Map());
   const socket = useRef(null);
   const manualclose = useRef(false);
   const [html, setHtml] = useState([]);
   const [socketReady, setSocketReady] = useState(false);
   const [showLimitAlert, setShowLimitAlert] = useState(false);
+  
+  const [sidebartranslate,setsidebartranslate]=useState("translateX(0)");
+  
+  const [personaldata,setpersonaldata]=useState([]);
+  
+  	const [followingdata,setfollowingdata]=useState([]);
+	
+	const [room,setRoom]=useState(null);
+	
+	const [chatdata,setchatdata]=useState({});
 
   const [display, setDisplay] = useState(false);
   const el = useRef(null);
   const scrollEl = useRef(null);
+  const asideRef=useRef(null);
   const context = {
     activeTab,
     setActiveTab,
@@ -86,7 +98,15 @@ export default function App() {
     showLimitAlert,
     setShowLimitAlert,
 	checkManualRedirect,
-	setCheckManualRedirect
+	setCheckManualRedirect,
+	users,
+	setUsers,
+	personaldata,
+	setpersonaldata,
+	asideRef,
+	followingdata,
+	setfollowingdata
+	
   }
   useEffect(() => {
     document.querySelectorAll('img').forEach(img => {
@@ -110,19 +130,23 @@ export default function App() {
           onClose={() => setShowLimitAlert(false)}
         />)}
         <AppContext value={context}>
-          <AllConnection.Provider value={{ connmap, socket, manualclose, html, setHtml, socketReady, setSocketReady, el, scrollEl }}>
+          <AllConnection.Provider value={{ connmap, socket, manualclose, html, setHtml, socketReady, setSocketReady, el, scrollEl,room,setRoom,chatdata,setchatdata }}>
             <Routes>
               <Route path="/test" element={<Test />}></Route>
               <Route path="/feed" element={<Feed />}></Route>
               <Route path="/login" element={<Auth />}></Route>
               <Route path="/register" element={<Auth />}></Route>
               <Route path="/logout" element={<Logout />}></Route>
+			  
+		
 			   <Route path="/hometest" element={<HomeCheck />}></Route>
+			   <Route path="/chat" element={<Chat />}></Route>
+                <Route path="/chat/:id/:subid" element={<Chat />}></Route>
+				 <Route path="/:string" element={<PersonalProfile />}></Route>
               <Route element={<ProtectedRoute />}>
                 <Route path="/" element={<Home />}></Route>
                 <Route path="/createpost" element={<CreatePostUi />}></Route>
-                <Route path="/chat" element={<Chat />}></Route>
-                <Route path="/chat/:id" element={<Chat />}></Route>
+       
                 <Route path="/setting/mobile/profile" element={<Profile />}></Route>
                 <Route path="/setting/mobile/account" element={<Account />}></Route>
                 <Route path="/setting/mobile/account/password" element={<SettingRightPanel />}></Route>
@@ -158,10 +182,6 @@ export default function App() {
         </AppContext>
 
       </div >
-
-
-
-
     </>
 
 

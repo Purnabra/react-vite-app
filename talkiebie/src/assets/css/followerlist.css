@@ -1,0 +1,92 @@
+.followlistcontainer{
+	
+
+	width:100%;
+	position:relative;
+
+	
+	
+	
+	
+}
+
+.followlistcontainer .profilecontainer{
+		display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:10px;
+	width:100%; 
+	gap:4px;
+	
+	
+}
+
+.followlistcontainer .profilecontainer .lefTpf{
+	
+	
+	flex:1 1 50%; 
+
+	display:flex;
+	gap:8px;
+	align-items:flex-end;
+height:50px;
+    overflow: hidden;
+/* white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+*/
+
+	
+	
+}
+
+.followlistcontainer .profilecontainer .content{
+	
+	font-size:14px;
+	font-weight: 600;
+    color: rgb(138, 150, 163);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+width: 81%;
+  overflow: hidden;
+	
+	
+}
+
+.followlistcontainer button{
+	
+	
+	
+	padding:10px;
+	border:1px solid #282828;
+	background:#161515;
+	color:white;
+	width:112px;
+	border-radius:10px;
+	
+}
+
+.followlistcontainer .profilecontainer .content .textshortcut{
+	
+	width:100%;
+	 white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.textshortcut .ahref{
+	font-weight:bold; 
+	color:rgb(199, 212, 239);
+	text-decoration:none;
+	
+	
+}
+
+.textshortcut a:hover{
+	
+	text-decoration:underline;
+	
+	
+}

@@ -1,0 +1,41 @@
+
+.empty-follow-container {
+    width: 100%;
+    /*min-height: 280px;*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    box-sizing: border-box;
+   /* background: #0f0f0f;*/
+}
+
+.empty-follow-icon {
+    height: 85px;
+    width: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1b2632;
+    color: #8a96a3;
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.empty-follow-container h3 {
+    color: #e5eaf0;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.empty-follow-container p {
+    color: #8a96a3;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0;
+}

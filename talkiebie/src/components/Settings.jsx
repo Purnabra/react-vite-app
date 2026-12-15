@@ -38,12 +38,7 @@ const Settings = () => {
     return (
         <>
             <div className="app">
-                <Navbar
-                    onMenuClick={() => setSidebarOpen(prev => !prev)}
-                    activeTab={activeTab}
-                    setActiveTab={setActiveTab}
-                />
-                <div style={{ height: "64px", width: "100%" }}></div>
+			
                 <div className="app-body">
                     <Sidebar
                         open={sidebarOpen}

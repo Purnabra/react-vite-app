@@ -53,7 +53,7 @@ const Account = ({ isChatOpen, setCurrentPanel }) => {
         <div className="conversation-setting" style={{ position: "relative", background: "rgb(15, 15, 15)", justifyContent: "flex-start" }}>
 
 
-            <div className="convenav" style={{ height: "61px", position: "static", width: "100%", zIndex: "1" }}>
+            <div className="convenav" style={{ height: "62px", position: "static", width: "100%", zIndex: "1" }}>
 
                 {/* Left Section: Back button & User Info */}
                 <div className="conveuser" style={{ justifyContent: "space-between", width: "100%" }}  >

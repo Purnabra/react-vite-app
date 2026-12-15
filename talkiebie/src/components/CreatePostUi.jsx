@@ -16,11 +16,11 @@ const CreatePostUi = () => {
     return (
         <>
             <div className="app">
-                <Navbar
+			{ /* <Navbar
                     onMenuClick={() => setSidebarOpen(!sidebarOpen)}
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
-                />
+			/>*/}
 
                 <div className="app-body">
                     <Sidebar
@@ -46,7 +46,7 @@ const CreatePostUi = () => {
 
                             <div className="stickyTop" style={{ width: stickyHeaderWidth, background: " #0f0f0f", borderBottom: "1px solid #282828", fontSize: "18px", fontWeight: "600", color: "#c7d4ef" }}>HOME</div>
 
-                            < NewPost />
+								{ < NewPost />}
                         </div>
 
 

@@ -44,11 +44,12 @@ const ProtectedRoute = () => {
 	
 	
 	React.useEffect(() => {
-    setSidebarOpen(false);
+		
+	if(window.innerWidth<=1180){ setSidebarOpen(false);}
+   
 	//setLoading(false);
 	//console.log(location.pathname)
 }, [location.pathname]);
-
 
 
     //  console.log(url);

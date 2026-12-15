@@ -18,7 +18,7 @@ const RightSideBody = ({ element, tag, url }) => {
     return (
         <div className="conversation-setting" style={{ position: "relative", background: "rgb(15, 15, 15)", justifyContent: "flex-start" }}>
 
-            <div className="convenav" style={{ height: "61px", position: "static", width: "100%", zIndex: "1", minHeight: "61px" }}>
+            <div className="convenav" style={{ height: "62px", position: "static", width: "100%", zIndex: "1", minHeight: "61px" }}>
 
                 {/* Left Section: Back button & User Info */}
                 <div className="conveuser" style={{ justifyContent: "space-between", width: "100%" }}  >

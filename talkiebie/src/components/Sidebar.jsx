@@ -1,7 +1,11 @@
+import React,{useContext} from "react";
 import '../assets/css/SideBar.css';
 import { replace, useLocation, useNavigate } from "react-router-dom";
 
 import { FaSignOutAlt } from "react-icons/fa";
+
+import AppContext from '../context/AppContext';
+
 import { useRef, useEffect } from "react";
 const menuItems = [
     { id: 'home', label: 'Home', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6', urlAction: '/', scale: "24", bg: "none", size: "20", paddingleft: "12px" },
@@ -30,30 +34,26 @@ export default function Sidebar({
 
     const navigate = useNavigate();
 
-    const asideRef = useRef(null);
+    
 
     const isToggle = useRef(false);
 
+const {asideRef}=useContext(AppContext);
 
 
 
+    const resize = () => {
+			
 
+            if (window.innerWidth > 768) { setIsOpen(false); } else { setIsOpen(true); }
+        }
 
 
 
     useEffect(() => {
 
-
-//console.log(open);
-        const el = asideRef.current;
-
-        const resize = () => {
-            if (window.innerWidth >= 1100) { isToggle.current = false; el.style.transform = `translateX(0)` } else { isToggle.current = true; el.style.transform = `translateX(-100%)` }
-
-
-
-            if (window.innerWidth > 1100) { setIsOpen(false); } else { setIsOpen(true); }
-        }
+//console.log(asideRef.current);
+    
         window.addEventListener('resize', resize)
 
 
@@ -65,19 +65,7 @@ export default function Sidebar({
 			
 		}
     }, []);
-    // console.log(sidebarOpen);
-    useEffect(() => {
-        const el = asideRef.current;
-        if (!el) return;
-        if (isToggle.current) {
-            el.style.transform = sidebarOpen ? 'translateX(0)' : 'translateX(-100%)';
 
-        }
-        return () => {
-            // console.log('unmounting sidebar')
-        }
-
-    }, [sidebarOpen])
 
 
 
@@ -86,7 +74,7 @@ export default function Sidebar({
             {open && <div className="sidebar-overlay" onClick={onClose} />}
             <aside
 
-                className="sidebar"
+                className="sidebar"   
                 //  className={`sidebar ${open ? 'open' : ''}`}
                 ref={asideRef}
             >
@@ -123,20 +111,8 @@ export default function Sidebar({
                     ))}
                 </div>
 
-                {subscribedCreators.length > 0 && (
-                    <div className="sidebar-section">
-                        <h3 className="sidebar-section-title"></h3>
-                        <div className="sidebar-subs">
-                            {/*subscribedCreators.map((c) => (
-                                <div key={c.id} className="sidebar-sub">
-                                    <img src={c.avatar} alt={c.name} className="sidebar-sub-avatar-img" />
-                                    <span className="sidebar-sub-name">{c.name}</span>
-                                    {c.online && <div className="sidebar-sub-dot" />}
-                                </div>
-                            ))*/}
-                        </div>
-                    </div>
-                )}
+
+   <div style={{width:"100%", padding:"20px"}}><button type={'button'}  style={{width:"100%", background:"#0091ea", color:"#c7d4ef",padding:"10px 15px 10px 15px",fontSize:"16px", borderRadius:"10px", fontWeight:"bold"}} onClick={()=>navigate('/createpost',{replace:true})}>+ New post</button></div>
             </aside>
         </>
     );

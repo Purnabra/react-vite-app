@@ -316,7 +316,7 @@ export default function NewPost() {
                                     {media.map((item, index) => (
                                         <div
                                             className="np-media-item"
-                                            key={item.url}
+                                            key={index}
                                         >
                                             {item.type.startsWith("image/") ? (
                                                 <img
@@ -325,7 +325,7 @@ export default function NewPost() {
                                                 />
                                             ) : (
                                                 <video
-                                                    src={item.url}
+                                                    src={index}
                                                     controls
                                                 />
                                             )}
@@ -416,18 +416,18 @@ export default function NewPost() {
 
                                         </div>
                                         <div style={{ display: "flex", transform: `translateX(${sliderTranslate * 100}%)`, transition: "transform 0.5s linear", height: "200px" }}>
-                                            {media.map(item => (
+                                            {media.map((item,index) => (
                                                 item.type.startsWith("image/") ? (
-                                                    <div style={{ flex: "0 0 100%" }}><img
-                                                        key={item.url}
+                                                    <div style={{ flex: "0 0 100%" }}   key={index}><img
+                                                      
                                                         src={item.url}
                                                         alt="Post preview"
 
                                                     /></div>
                                                 ) : (
-                                                    <div style={{ flex: "0 0 100%" }}>
+                                                    <div style={{ flex: "0 0 100%" }}   key={index}>
                                                         <video
-                                                            key={item.url}
+                                                            key={index}
                                                             src={item.url}
                                                             controls
                                                         />

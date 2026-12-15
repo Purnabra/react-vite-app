@@ -12,6 +12,7 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
 
     const finalSlide = useRef(0);
     const carousel = useRef(false);
+	const carouselWidth=useRef(0);
 
     const totalwidth = useRef(null);
 
@@ -141,7 +142,9 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
 
     useEffect(() => {
         noCarousel.current = document.getElementsByClassName('carousel-container-1-inner').length;
-        totalwidth.current = parseInt(overlayRef.current.parentElement.getAttribute('data-transform'));
+        totalwidth.current =Math.floor(carouselWidth.current.getBoundingClientRect().width); //parseInt(overlayRef.current.parentElement.getAttribute('data-transform'));
+		
+		console.log(carouselWidth.current.getBoundingClientRect());
 
         document.addEventListener('mouseup', handleup);
         document.addEventListener('mouseleave', handleup);
@@ -156,7 +159,7 @@ export default function CreatorsPanel({ creators, subscribedIds, onSubscribe }) 
     return (
         <div className="creators-panel" style={{ gap: 0 }}>
 
-            <div className="carousel-container-1" data-transform="380px">
+            <div className="carousel-container-1" ref={carouselWidth}>
                 {/* Track — moves left/right */}
 
 

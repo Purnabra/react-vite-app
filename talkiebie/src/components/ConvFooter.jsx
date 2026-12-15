@@ -1,15 +1,21 @@
-import React from 'react'
+import React,{useState} from 'react'
 import { useParams } from "react-router-dom";
 import AllConnection from '../context/AllConnection';
 const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatId }) => {
     // console.log(scrollEl.current)
+	
+
 
     // console.log(footer);
     const [iconChange, setIconChange] = React.useState(false);
     const el = React.useRef(null);
 
     const connarr = React.useRef([]);
-    const { connmap, socket, manualclose, socketReady, scrollEl } = React.useContext(AllConnection);
+    const { connmap, socket, manualclose, socketReady, scrollEl,chatdata } = React.useContext(AllConnection);
+	
+	
+		const [chatpermission,setChatPermission]=useState(chatdata?.rows?.[0]?.chatpermission ?? null);
+		
     const flag = React.useRef(false);
     //  const params = useParams();
     //  const chatId = parseInt(atob(params.id));
@@ -33,11 +39,30 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
         refChatbox.current.style.height = `${el.current.scrollHeight}px`;
     }
 
+
+const storeDatabase=async(touserid,message='')=>{
+	if(message.trim()!==''){
+		
+	const body={
+		
+		touserid,
+		
+		message
+	}
+	fetch(`${import.meta.env.VITE_PROD_API_URL}/api/chat`,{method:'POST',body:JSON.stringify(body),headers:{'Content-Type':'application/json'},credentials:"include"}).then(resp=>resp.json()).then(res=>console.log(res)).catch(err=>console.log(err));
+	}
+	
+	
+}
     const sendMessage = (e) => {
 
         e.preventDefault();
         const message = el.current.value.trim();
         const inputObj = { chatId, loginId, type: "message", message };
+		
+		
+		
+		
         const time = Date.now();
         if (message !== '') {
 
@@ -63,6 +88,8 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
         setIconChange(false);
 
         handleScroll(el.current);
+		
+		  storeDatabase(chatId,message);
 
         //  console.log(document.getElementById('scrollEl').scrollHeight);
         /*   setTimeout(() => {
@@ -195,7 +222,9 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
     }, [chatId])
 
     React.useEffect(() => {
-        //  console.log('hello socket')
+      // console.log(chatdata);
+	  
+	  console.log(chatpermission);
 
 
         if (socketReady && socket.current.readyState === 1) {
@@ -232,12 +261,48 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
     }, [socketReady, chatId]);
 
 
-    //  console.log(iconChange);
+
+
+
+/*if(chatdata?.rows?.[0]?.chatpermission ?? null==='pending'){
+
+return(
+
+<><div style={{position:"absolute",bottom:0,background:"red"}}>dfsdfdsf</div></>
+
+
+
+)	
+	
+	
+}*/
 
     return (
+	
+	
+
+<>
 
 
-        <div style={{ display: footer }} ref={refChatbox} className="footerConv">
+
+{chatpermission==='pending' && (
+
+
+<div style={{position:"absolute",bottom:0,background:"red",width:"100%",zIndex:"100"}}></div>
+
+
+
+
+
+)}
+
+
+
+
+
+
+
+        <div style={{ display: footer,pointerEvents:(chatpermission==='pending') ? 'none' :'auto'  }} ref={refChatbox} className="footerConv">
 
 
 
@@ -255,7 +320,7 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
                 style={{
                     width: "10%",
                     height: "100%",
-                    background: "rgba(85, 85, 85, 1)",
+                    background: "rgb(12, 17, 23)",
                     display: "flex",
                     alignItems: "flex-end",
                     justifyContent: "left",
@@ -284,7 +349,7 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
                 style={{
                     width: "10%",
                     height: "100%",
-                    background: "rgba(85, 85, 85, 1)",
+                    background: "rgb(12, 17, 23)",
                     display: "flex",
                     alignItems: "flex-end",
                     justifyContent: "left",
@@ -313,7 +378,7 @@ const ConvFooter = ({ html, setHtml, footer, setFooter, setAudio, loginId, chatI
 
 
 
-
+</>
 
 
 

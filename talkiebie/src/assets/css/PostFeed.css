@@ -5,7 +5,7 @@
 overflow-y:scroll;
 scrollbar-width: none;
 
-height: calc(100dvh - 124px);
+height: 100dvh;
 
     /*    gap: 16px;*/
 }

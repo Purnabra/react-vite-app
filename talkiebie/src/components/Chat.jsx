@@ -7,7 +7,7 @@ import ChatRoom from './ChatRoom';
 import AllConnection from '../context/AllConnection';
 
 
-import { useParams } from "react-router-dom";
+import { useParams,useLocation } from "react-router-dom";
 
 import Content from './Content';
 import { creators } from '../data/creators';
@@ -15,12 +15,24 @@ import { creators } from '../data/creators';
 import "../assets/css/Chat.css";
 
 const Chat = () => {
-    const [users, setUsers] = useState([]);
+   // const [users, setUsers] = useState([]);
+	
+	const { users, setUsers} = useContext(AppContext);
+	const [loading,setLoading]=useState(true);
     const params = useParams();
     const [isChatOpen, setIsChatOpen] = useState(false);
     const [isChatLoading, setIsChatLoading] = useState(true);
     let logged_user = localStorage.getItem('loggedUser');
     logged_user = JSON.parse(logged_user);
+
+const location=useLocation();
+
+	
+
+
+
+
+
 
 
 
@@ -34,7 +46,39 @@ const Chat = () => {
     const loginId = parseInt(logged_user["sub"]);
     // console.log(isChatOpen);
 
-    const { connmap, manualclose, socket, setHtml, setSocketReady, el, scrollEl } = useContext(AllConnection);
+    const { connmap, manualclose, socket, setHtml, setSocketReady, el, scrollEl,setRoom,setchatdata } = useContext(AllConnection);
+	
+	
+useEffect(()=>{
+if(params.subid=='' || params.subid==undefined) return;
+const subid=params.subid;
+console.log(subid);
+
+
+
+fetch(`${import.meta.env.VITE_PROD_API_URL}/api/chat/${subid}/list`,{credentials:"include"}).then(resp=>resp.json()).then(res=>{
+	
+	
+	//console.log(res);
+	
+	if(res.status){
+		setchatdata(res.data);
+	}
+	
+	
+	
+}).catch(err=>console.log(err));
+
+
+},[params.subid])
+
+
+	useEffect(()=>{
+
+setLoading(false);
+
+
+},[params.id])
     //  console.log(data);
 
 
@@ -148,6 +192,15 @@ const Chat = () => {
                 });
 
             }
+			
+			
+			else if(message.type==='notification'){
+				
+				
+				
+				
+				
+			}
 
 
             // console.log(scrollEl.current.scrollHeight);
@@ -217,6 +270,10 @@ const Chat = () => {
         }
     }
 
+
+
+
+
     React.useEffect(() => {
         // console.log(params.id)
         //   console.log(isChatOpen)
@@ -240,8 +297,8 @@ const Chat = () => {
 
         return () => {
             console.log("cleaning WebSocket");
-            console.log(connmap.current)
-            handleCloseConnection();
+           // console.log(connmap.current)
+            //handleCloseConnection();
             window.removeEventListener("pagehide", handleCloseConnection);
             window.removeEventListener("visibilitychange", handleVisibility);
 
@@ -254,10 +311,12 @@ const Chat = () => {
     return (
         <>
 
+		   
+		
 
-            {!isChatLoading && (!isChatOpen) && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} setUsers={setUsers} />)}
+		  {!loading && !isChatLoading && (!isChatOpen) && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} setUsers={setUsers} />)}
 
-            {!isChatLoading && params.id !== undefined && isChatOpen && (
+            {!loading && !isChatLoading && params.id !== undefined && isChatOpen && (
 
 
                 <Content loginId={loginId} chatId={chatId} />
@@ -266,7 +325,12 @@ const Chat = () => {
 
             )}
 
-            {!isChatLoading && params.id === undefined && isChatOpen && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} setUsers={setUsers} />)}
+            {!loading && !isChatLoading && params.id === undefined && isChatOpen && (<MountContent users={users} isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} selectedUser={selectedUser} loginId={loginId} chatId={chatId} setUsers={setUsers} />)}
+			
+			
+		    	
+			
+		
 
 
 
@@ -285,17 +349,25 @@ const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId,
         setSidebarOpen,
         subscribedIds
     } = useContext(AppContext);
+	
+	
+		React.useEffect(() => {
+			//console.log(`hello ${location}`)
+    setSidebarOpen(false);
+	//setLoading(false);
+	//console.log(location.pathname)
+}, [location.pathname]);
     return (<>
 
 
 
         <div className="app">
-            <Navbar
+		{/*  <Navbar
                 onMenuClick={() => setSidebarOpen(prev => !prev)}
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
             />
-            <div style={{ height: "64px", width: "100%" }}></div>
+		<div style={{ height: "64px", width: "100%" }}></div>*/}
             <div className="app-body">
                 <Sidebar
                     open={sidebarOpen}
@@ -321,7 +393,7 @@ const MountContent = ({ users, isChatOpen, setIsChatOpen, selectedUser, loginId,
                     </div>
 
                     <div className="creators-column-chat-layout chat-room-pane" style={{ borderRight: "1px solid #282828", background: "#0f0f0f", height: "100%" }} >
-                        {<Content loginId={loginId} chatId={chatId} />}
+                        {<Content loginId={loginId} chatId={chatId}  />}
                     </div>
                     {/* <div style={{ width: "40px", background: "#0f0f0f" }}></div>*/}
                 </main>

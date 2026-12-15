@@ -1,0 +1,53 @@
+.empty-state {
+  width: 100%;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #101010;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.empty-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid #303030;
+  border-radius: 50%;
+  font-size: 35px;
+  margin-bottom: 18px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.empty-state h3 {
+  color: #eeeeee;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 9px;
+}
+
+.empty-state p {
+  color: #858585;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+/*.empty-state span {
+  color: #666666;
+  font-size: 12px;
+}*/
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}

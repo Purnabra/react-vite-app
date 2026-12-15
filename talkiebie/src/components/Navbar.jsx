@@ -47,24 +47,18 @@ export default function Navbar({ onMenuClick, activeTab, setActiveTab }) {
             </div>
 
             <div className="navbar-tabs">
-                {tabs.map((tab) => (
+                {tabs.map((tab,index) => (
 				
-		<>
-		{/*<NavLink to={tab.path} element={tab.element}  className={({isActive})=>{
-			
-			
-			return `navbar-tab ${isActive ? 'active' : ''}`
-			
-		}} style={{textDecoration:"none"}} onClick={() => setActiveTab(tab.toLowerCase())} >{tab.uiname}</NavLink>*/}
+
 		
 		<button
-                        key={tab.uiname}
+                        key={index}
                         onClick={() =>{setActiveTab(tab.uiname.toLowerCase()); navigate(`${tab.path}`, { replace: true }); } }
                         className={`navbar-tab ${activeTab === tab.uiname.toLowerCase() ? 'active' : ''}`}
                     >
                         {tab.uiname}
                     </button> 
-		</>
+		
 		
                 ))}
             </div>

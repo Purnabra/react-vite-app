@@ -7,17 +7,21 @@ body,
   max-width: 100%;
   margin: 0;
   font-size: 16px;
+  	font-family: NotoColorEmoji,Roboto,sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: #0f0f0f;
   overflow-x: clip;
   overscroll-behavior-y: none;
+  --mask-height:40px;
+  --mask-size:60px;
+  --mask-bg-color:#161618;
   /* page never scrolls */
 }
 
 
 
-@media (max-width: 1100px) {
+@media (max-width: 800px) {
 
 
   html,
@@ -98,8 +102,64 @@ body,
   /* anchor for sticky if needed */
 }
 
+
+
+.feed-column-home {
+  flex: 1;
+  min-width: 0;
+max-height:100dvh;
+  scrollbar-width:none;
+ 
+  /* IMPORTANT */
+  /* overflow-y: auto;*/
+  /* feed scrolls independently */
+  position: relative;
+
+  /* scrollbar-width: none;*/
+  background: #0f0f0f;
+  
+  
+
+
+  overflow-y:auto;
+
+
+  /* anchor for sticky if needed */
+}
+
+
+@media(max-width:768px){
+	
+	.feed-column-home {
+		
+		  	max-height:none;
+  scrollbar-width:none;
+
+		 overflow:visible;
+	
+	}
+	
+
+	
+	
+}
 /* ---------- Sticky header: sticky, not fixed ---------- */
 .feed-column .stickyTop {
+  position: sticky;
+  /* was fixed */
+  top: 0;
+  /* sticks to top of feed-column */
+  z-index: 2;
+  background: white;
+  padding: 20px;
+  box-sizing: border-box;
+  /* so padding doesn't overflow */
+  /* NO margin-top: 64px — sticky handles its own position */
+  /* width set inline via stickyHeaderWidth, or just use 100% */
+  width: 100%;
+}
+
+.feed-column-home .stickyTop {
   position: sticky;
   /* was fixed */
   top: 0;
@@ -117,6 +177,7 @@ body,
 /* ---------- Right creators panel: independent sticky scroll ---------- */
 .creators-column {
   width: 381px;
+  max-width:500px;
   flex-shrink: 0;
   position: sticky;
   /* fine — sticks within app-main */
@@ -127,10 +188,11 @@ body,
   overflow-y: auto;
   /* scrolls independently */
   scrollbar-width: none;
+  border-left: 1px solid #282828;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 768px) {
+@media (max-width: 822px) {
   .creators-column {
     display: none;
   }
@@ -144,9 +206,20 @@ body,
   }
 }
 
+@media (max-width: 930px) {
+  .creators-column {
+     max-width:380px;
+  }
+}
+@media (max-width: 1242px) {
+  .creators-column {
+     max-width:400px;
+  }
+}
 
 
-@media (max-width: 1100px) {
+
+@media (max-width: 768px) {
   .creators-column-chat-layout {
     display: none;
   }
@@ -188,7 +261,7 @@ body,
 
 
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .app-main {
     padding: 0px;
     /*padding-left: 6px;*/
@@ -643,6 +716,10 @@ body,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+   max-height: 100dvh;
+   overflow-y:auto;
+   scrollbar-width:none;
+
   /* min-height: 100dvh;*/
 
 }
@@ -654,7 +731,7 @@ body,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-   max-height: calc(100dvh - 64px);
+   max-height: 100dvh;
    overflow-y:auto;
    scrollbar-width:none;
 
@@ -1283,12 +1360,15 @@ textarea {
 
   width: 100%;
   height: 45px;
-  background: rgba(85, 85, 85, 1);
+  background: rgb(12, 17, 23);
   /* margin-bottom: 1px;*/
   gap: 0px;
   z-index: 99;
   position: absolute;
   bottom: 0;
+  user-select:none;
+   -webkit-user-select: none;
+   
 }
 
 .footerConv .convmessageInput {
@@ -1299,7 +1379,7 @@ textarea {
   padding: 10px;
   box-sizing: border-box;
   color: white;
-  background: rgba(85, 85, 85, 1);
+  background: rgb(12, 17, 23);
 
   width: 80%;
   height: auto;
@@ -1648,12 +1728,14 @@ textarea {
 }
 
 .carousel-container-1 {
-  width: 380px;
+  width: 90%;
   height: 400px;
   overflow: hidden;
   position: relative;
+   margin:0 auto;
+   margin-top:10px
   /* border: 1px solid black;*/
-  margin: 30px 0px 0px 30px
+  /*margin: 30px 0px 0px 30px*/
 }
 
 .carousel-container-1-overlay {
@@ -1869,4 +1951,119 @@ width: 100%;
  --webkit-appeareance:none
 }
 
+.feedProfile-inner{
+	
+	height:200px;
+	width:100%;
+	background: rgb(44, 42, 42);
+	
+		
+}
 
+.feedProfile-inner img{
+	
+	object-fit:contain;
+	width:100%;
+	max-height:100%;
+	
+	
+}
+
+
+.feedProfile-container{
+	
+	min-height:auto;
+	width:100%;
+	position:relative;
+	border-bottom:1px solid #282828;
+	position:relative;
+	overflow:visible;
+	
+}
+
+.feedprofileText{
+	
+	padding:10px 15px 10px 15px;
+	font-size:19px;
+font-weight:500;
+	font-family: NotoColorEmoji,Roboto,sans-serif;
+	color:rgb(199, 212, 239);
+	
+	
+}
+.feedprofileText.bio{
+	
+line-height: 30px; 
+font-size: 16px; 
+padding-top: 4px;
+ position: relative; 
+ height: var(--mask-height);
+ overflow: hidden;
+	
+
+}
+.feedprofileText.bio.mask{
+	
+		-webkit-mask-image:linear-gradient(to top,transparent 2px,var(--mask-bg-color) var(--mask-size));
+	mask-image: linear-gradient(to top,transparent 2px,var(--mask-bg-color) var(--mask-size));	
+	
+}
+
+
+.additionalbox{
+	
+	
+	padding:10px 5px 10px 5px;
+	width:100%;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	gap:5px;
+	
+}
+/*rgb(0, 145, 234)*/
+.additionalbox button{
+	
+	padding:10px 15px 10px 15px;
+
+	color:white;
+	flex:1 1 50%;
+	border-radius:10px;
+	font-size:15px;
+	
+	
+}
+.additionalbox button:nth-child(1){
+	
+		background:#29164a;
+}
+/*.additionalbox button:nth-child(1):hover{
+	
+		background:#29164a;
+}*/
+
+.additionalbox button:nth-child(2){
+	
+		background:#161515;
+		border:1px solid #282828;
+		/*background: rgb(13, 53, 82);
+
+  color: white;*/
+  font-weight: 600;
+}
+
+/*.additionalbox button:nth-child(2):hover{
+	
+		background:#29164a;
+		border:1px solid #29164a;
+}*/
+.rightsidecontainer{
+min-height:100dvh;
+height:100dvh;
+/*background:red;	*/
+padding:20px;
+overflow:hidden;
+	
+	
+	
+}

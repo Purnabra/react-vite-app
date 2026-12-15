@@ -65,12 +65,13 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
     const rightScroll = (l, width) => {
         //  console.log('rightscroll');
 
-
-
+if(l<25)return;
         resultantRef.current = left.current - l;
         if (resultantRef.current <= 0) {
             resultantRef.current = 0;
         }
+		
+		
         overlayRef.current.style.transform = `translateX(-${resultantRef.current}px)`;
 
 
@@ -91,7 +92,7 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
     const leftScroll = (l, width) => {
         // console.log('leftscroll');
 
-
+if(l<25)return;
 
         resultantRef.current = left.current + l;
         if ((resultantRef.current >= (noCarousel.current - 1) * width)) {
@@ -110,7 +111,7 @@ export default function PostCard({ post, creator, isSubscribed, onSubscribe }) {
 
         //console.log(percent);
 
-        resultantRef.current = (percent >= 15) ? upComingSlide * prev : finalSlide.current * prev;
+        resultantRef.current = (percent >= 20) ? upComingSlide * prev : finalSlide.current * prev;
     }
 
 

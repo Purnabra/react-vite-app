@@ -17,21 +17,17 @@ const ConvMessage = ({ html }) => {
     }, [html])
 
     return (
-        <div className="convemessages" style={{ background: "#0f0f0f", scrollbarWidth: "none" }} id="scrollEl" ref={scrollEl} >
+        <div className="convemessages" style={{ background: "rgba(222, 223, 232, 0.06)", scrollbarWidth: "none" }} id="scrollEl" ref={scrollEl} >
             <div className="dateofm middle">
                 <p>2022/11/03</p>
             </div>
-            {/*  <div className="middle">
-                <p><img src="./img/missed-video-call_118917.png" alt="" /> Appel vocal manqué à 12:24 PM</p>
-            </div>*/}
+          
 
 
             {html.map((item, index) => {
                 if (item.type === 'sender') {
 
 
-                    //    if (item.mode == 'audio') { console.log(item.status); }
-                    // console.log();
 
                     return <div key={index} className="senderContainer arrowm">
                         <div className="sender mepop">
